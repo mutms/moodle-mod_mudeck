@@ -13,7 +13,7 @@ async function reportReachedEnd(target) {
   try {
     await fetch(target.url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Moodle-Sesskey": target.sesskey },
       body: JSON.stringify({ sesskey: target.sesskey }),
       keepalive: true
     });

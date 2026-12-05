@@ -3,4 +3,4 @@
  *
  * @module     mod_mudeck/completion
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */const s=()=>window.M?.util;async function i(e){const n="mod_mudeck/reachedend";s()?.js_pending?.(n);try{await fetch(e.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sesskey:e.sesskey}),keepalive:!0})}catch{}finally{s()?.js_complete?.(n)}}export{i as reportReachedEnd};
+ */const n=()=>window.M?.util;async function i(e){const s="mod_mudeck/reachedend";n()?.js_pending?.(s);try{await fetch(e.url,{method:"POST",headers:{"Content-Type":"application/json","X-Moodle-Sesskey":e.sesskey},body:JSON.stringify({sesskey:e.sesskey}),keepalive:!0})}catch{}finally{n()?.js_complete?.(s)}}export{i as reportReachedEnd};
