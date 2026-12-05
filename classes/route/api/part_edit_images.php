@@ -20,12 +20,13 @@ namespace mod_mudeck\route\api;
 
 use core\param;
 use core\router\route;
-use core\router\scope\unscoped_resource;
+use core\router\scope\scopeset;
 use core\router\require_login;
 use core\router\schema\parameters\path_parameter;
 use core\router\schema\response\payload_response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use tool_mulib\local\router\internal_scope;
 
 /**
  * The images uploaded while editing a part, so the editor can offer them by name.
@@ -54,7 +55,7 @@ class part_edit_images {
         ],
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function images(
         ServerRequestInterface $request,
         ResponseInterface $response,

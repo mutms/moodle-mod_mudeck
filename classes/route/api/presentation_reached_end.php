@@ -20,7 +20,7 @@ namespace mod_mudeck\route\api;
 
 use core\param;
 use core\router\route;
-use core\router\scope\unscoped_resource;
+use core\router\scope\scopeset;
 use core\router\schema\parameters\path_parameter;
 use core\router\schema\objects\scalar_type;
 use core\router\schema\objects\schema_object;
@@ -31,6 +31,7 @@ use core\router\require_login;
 use mod_mudeck\local\completed;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use tool_mulib\local\router\internal_scope;
 
 /**
  * Completion by reaching the end, posted once by the viewer.
@@ -65,7 +66,7 @@ class presentation_reached_end {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function reached(
         ServerRequestInterface $request,
         ResponseInterface $response,

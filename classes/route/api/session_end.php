@@ -21,7 +21,7 @@ namespace mod_mudeck\route\api;
 use core\param;
 use core\router\require_login;
 use core\router\route;
-use core\router\scope\unscoped_resource;
+use core\router\scope\scopeset;
 use core\router\schema\objects\scalar_type;
 use core\router\schema\objects\schema_object;
 use core\router\schema\parameters\path_parameter;
@@ -31,6 +31,7 @@ use core\router\schema\response\payload_response;
 use mod_mudeck\local\session;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use tool_mulib\local\router\internal_scope;
 
 /**
  * The presentation has been left, so the session stops looking live to other devices.
@@ -65,7 +66,7 @@ class session_end {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function end(
         ServerRequestInterface $request,
         ResponseInterface $response,

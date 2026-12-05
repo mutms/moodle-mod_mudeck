@@ -21,7 +21,7 @@ namespace mod_mudeck\route\api;
 use core\param;
 use core\router\require_login;
 use core\router\route;
-use core\router\scope\unscoped_resource;
+use core\router\scope\scopeset;
 use core\router\schema\objects\scalar_type;
 use core\router\schema\objects\schema_object;
 use core\router\schema\parameters\path_parameter;
@@ -31,6 +31,7 @@ use core\router\schema\response\payload_response;
 use mod_mudeck\local\session as local_session;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use tool_mulib\local\router\internal_scope;
 
 /**
  * Device sync session REST resource.
@@ -60,7 +61,7 @@ class session {
         ],
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function get(
         ServerRequestInterface $request,
         ResponseInterface $response,
@@ -131,7 +132,7 @@ class session {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[unscoped_resource]
+    #[scopeset(new internal_scope())]
     public function patch(
         ServerRequestInterface $request,
         ResponseInterface $response,
