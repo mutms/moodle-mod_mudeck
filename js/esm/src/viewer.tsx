@@ -121,7 +121,7 @@ export default function Viewer({parts, themecss, exiturl, labels, sync, reachede
         }
         fetch(sync.url, {
             method: 'PATCH',
-            headers: {'Content-Type': 'application/json'},
+            headers: {'Content-Type': 'application/json', 'X-Moodle-Sesskey': sync.sesskey},
             body: JSON.stringify({
                 sesskey: sync.sesskey,
                 partid: origin.partid,
@@ -141,20 +141,17 @@ export default function Viewer({parts, themecss, exiturl, labels, sync, reachede
         reportReachedEnd(reachedend);
     }, [reachedend, state]);
 
-    // Ends the session on leaving; a beacon, since a request made while the page unloads may never be sent.
+    // Ends the session on leaving; keepalive, since a request made while the page unloads may never be sent.
+    // Not a beacon, it cannot send the X-Moodle-Sesskey header.
     const finish = useCallback(() => {
         if (!sync) {
             return;
         }
         const body = JSON.stringify({sesskey: sync.sesskey});
         const url = `${sync.url}/end`;
-        if (navigator.sendBeacon) {
-            navigator.sendBeacon(url, new Blob([body], {type: 'application/json'}));
-            return;
-        }
         fetch(url, {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
+            headers: {'Content-Type': 'application/json', 'X-Moodle-Sesskey': sync.sesskey},
             body,
             keepalive: true,
         }).catch(() => undefined);

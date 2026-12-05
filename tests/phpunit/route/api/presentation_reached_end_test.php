@@ -65,6 +65,7 @@ final class presentation_reached_end_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
@@ -91,6 +92,7 @@ final class presentation_reached_end_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
@@ -107,6 +109,7 @@ final class presentation_reached_end_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode([])),
         );
 
@@ -124,6 +127,7 @@ final class presentation_reached_end_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 

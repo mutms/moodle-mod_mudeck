@@ -65,6 +65,7 @@ final class part_move_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/part/{$this->partids[2]}/move",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey(), 'position' => 1])),
         );
 
@@ -84,6 +85,7 @@ final class part_move_test extends route_testcase {
         $this->process_api_request(
             'POST',
             "/part/{$this->partids[0]}/move",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey(), 'position' => 9])),
         );
 
@@ -101,6 +103,7 @@ final class part_move_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/part/{$this->partids[2]}/move",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey(), 'position' => 1])),
         );
 
@@ -114,6 +117,7 @@ final class part_move_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/part/{$this->partids[2]}/move",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['position' => 1])),
         );
 

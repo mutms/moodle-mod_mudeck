@@ -69,6 +69,7 @@ final class session_end_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/session/{$this->sessionid}/end",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 

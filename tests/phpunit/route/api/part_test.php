@@ -71,6 +71,7 @@ final class part_test extends route_testcase {
         $response = $this->process_api_request(
             'DELETE',
             "/part/{$this->partids[1]}",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
@@ -86,6 +87,7 @@ final class part_test extends route_testcase {
         $response = $this->process_api_request(
             'DELETE',
             "/part/{$this->partids[1]}",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
@@ -109,6 +111,7 @@ final class part_test extends route_testcase {
         $response = $this->process_api_request(
             'DELETE',
             "/part/{$this->partids[1]}",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
@@ -124,6 +127,7 @@ final class part_test extends route_testcase {
         $response = $this->process_api_request(
             'DELETE',
             "/part/{$this->partids[1]}",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode([])),
         );
 
