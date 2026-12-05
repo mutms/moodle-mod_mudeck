@@ -69,11 +69,6 @@ class session {
     ): payload_response {
         global $USER;
 
-        // Browser only endpoint, requests authenticated with OAuth2 tokens or API keys have no session.
-        if (!\core\session\manager::is_session_active() && !(defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
-            throw new \core\exception\access_denied_exception('accessdenied', 'admin');
-        }
-
         ['session' => $session, 'mudeck' => $mudeck, 'cm' => $cm, 'context' => $context, 'course' => $course]
             = local_session::fetch_records($sessionid, $USER->id);
 
@@ -121,7 +116,6 @@ class session {
             content: new payload_response_type(
                 schema: new schema_object(
                     content: [
-                        'sesskey' => new scalar_type(param::ALPHANUM),
                         'partid' => new scalar_type(param::INT),
                         'parthash' => new scalar_type(param::ALPHANUM),
                         'slide' => new scalar_type(param::INT),
@@ -139,13 +133,6 @@ class session {
         int $sessionid,
     ): payload_response {
         global $USER;
-
-        // Browser only endpoint, requests authenticated with OAuth2 tokens or API keys have no session.
-        if (!\core\session\manager::is_session_active() && !(defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
-            throw new \core\exception\access_denied_exception('accessdenied', 'admin');
-        }
-
-        \core\router\util::require_sesskey($request);
 
         $body = (array)$request->getParsedBody();
         ['session' => $session, 'mudeck' => $mudeck, 'cm' => $cm, 'context' => $context, 'course' => $course]

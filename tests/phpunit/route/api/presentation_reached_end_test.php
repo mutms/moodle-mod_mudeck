@@ -20,7 +20,6 @@
 namespace mod_mudeck\phpunit\route\api;
 
 use core\tests\router\route_testcase;
-use GuzzleHttp\Psr7\Utils;
 use mod_mudeck\route\api\presentation_reached_end;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -66,7 +65,6 @@ final class presentation_reached_end_test extends route_testcase {
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertEquals(200, $response->getStatusCode());
@@ -93,7 +91,6 @@ final class presentation_reached_end_test extends route_testcase {
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());
@@ -109,8 +106,7 @@ final class presentation_reached_end_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
-            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode([])),
+            headers: ['HTTP_ACCEPT' => 'application/json'],
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());
@@ -128,7 +124,6 @@ final class presentation_reached_end_test extends route_testcase {
             'POST',
             "/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());

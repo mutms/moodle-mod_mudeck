@@ -66,7 +66,7 @@ final class part_move_test extends route_testcase {
             'POST',
             "/part/{$this->partids[2]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey(), 'position' => 1])),
+            body: Utils::streamFor(json_encode(['position' => 1])),
         );
 
         $this->assertEquals(200, $response->getStatusCode());
@@ -86,7 +86,7 @@ final class part_move_test extends route_testcase {
             'POST',
             "/part/{$this->partids[0]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey(), 'position' => 9])),
+            body: Utils::streamFor(json_encode(['position' => 9])),
         );
 
         $this->assertSame($this->partids, part::get_order($this->mudeck->id));
@@ -104,7 +104,7 @@ final class part_move_test extends route_testcase {
             'POST',
             "/part/{$this->partids[2]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey(), 'position' => 1])),
+            body: Utils::streamFor(json_encode(['position' => 1])),
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());
@@ -117,7 +117,7 @@ final class part_move_test extends route_testcase {
         $response = $this->process_api_request(
             'POST',
             "/part/{$this->partids[2]}/move",
-            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
+            headers: ['HTTP_ACCEPT' => 'application/json'],
             body: Utils::streamFor(json_encode(['position' => 1])),
         );
 

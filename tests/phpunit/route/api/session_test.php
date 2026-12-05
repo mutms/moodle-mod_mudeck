@@ -68,7 +68,6 @@ final class session_test extends route_testcase {
             "/session/{$this->sessionid}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode([
-                'sesskey' => sesskey(),
                 'partid' => 12,
                 'parthash' => sha1('# Hello'),
                 'slide' => 4,
@@ -134,7 +133,7 @@ final class session_test extends route_testcase {
         $response = $this->process_api_request(
             'PATCH',
             "/session/{$this->sessionid}",
-            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
+            headers: ['HTTP_ACCEPT' => 'application/json'],
             body: Utils::streamFor(json_encode(['slide' => 2])),
         );
 

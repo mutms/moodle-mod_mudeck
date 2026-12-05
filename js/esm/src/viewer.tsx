@@ -123,7 +123,6 @@ export default function Viewer({parts, themecss, exiturl, labels, sync, reachede
             method: 'PATCH',
             headers: {'Content-Type': 'application/json', 'X-Moodle-Sesskey': sync.sesskey},
             body: JSON.stringify({
-                sesskey: sync.sesskey,
                 partid: origin.partid,
                 parthash: origin.parthash,
                 slide: origin.offset,
@@ -147,12 +146,10 @@ export default function Viewer({parts, themecss, exiturl, labels, sync, reachede
         if (!sync) {
             return;
         }
-        const body = JSON.stringify({sesskey: sync.sesskey});
         const url = `${sync.url}/end`;
         fetch(url, {
             method: 'POST',
-            headers: {'Content-Type': 'application/json', 'X-Moodle-Sesskey': sync.sesskey},
-            body,
+            headers: {'X-Moodle-Sesskey': sync.sesskey},
             keepalive: true,
         }).catch(() => undefined);
     }, [sync]);

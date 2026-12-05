@@ -21,7 +21,6 @@
 namespace mod_mudeck\phpunit\route\api;
 
 use core\tests\router\route_testcase;
-use GuzzleHttp\Psr7\Utils;
 use mod_mudeck\local\session;
 use mod_mudeck\route\api\session as session_route;
 use mod_mudeck\route\api\session_end;
@@ -70,7 +69,6 @@ final class session_end_test extends route_testcase {
             'POST',
             "/session/{$this->sessionid}/end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertEquals(200, $response->getStatusCode());

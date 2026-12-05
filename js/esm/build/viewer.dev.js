@@ -62,7 +62,6 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
       method: "PATCH",
       headers: { "Content-Type": "application/json", "X-Moodle-Sesskey": sync.sesskey },
       body: JSON.stringify({
-        sesskey: sync.sesskey,
         partid: origin.partid,
         parthash: origin.parthash,
         slide: origin.offset,
@@ -81,12 +80,10 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
     if (!sync) {
       return;
     }
-    const body = JSON.stringify({ sesskey: sync.sesskey });
     const url = `${sync.url}/end`;
     fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Moodle-Sesskey": sync.sesskey },
-      body,
+      headers: { "X-Moodle-Sesskey": sync.sesskey },
       keepalive: true
     }).catch(() => void 0);
   }, [sync]);
@@ -161,7 +158,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
   return /* @__PURE__ */ jsxDEV("div", { className: `mudeck-deck${chromevisible ? "" : " mudeck-chrome-hidden"}`, children: [
     /* @__PURE__ */ jsxDEV("div", { ref: slidesref, className: "mudeck-slides", tabIndex: -1 }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 251,
+      lineNumber: 248,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "mudeck-chrome", "data-region": "mudeck-chrome", children: [
@@ -178,12 +175,12 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
           children: [
             /* @__PURE__ */ jsxDEV("i", { className: "fa fa-chevron-left", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 263,
+              lineNumber: 260,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.previous }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 264,
+              lineNumber: 261,
               columnNumber: 21
             }, this)
           ]
@@ -192,7 +189,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
         true,
         {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 254,
+          lineNumber: 251,
           columnNumber: 17
         },
         this
@@ -208,7 +205,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
           title: labels.overview,
           children: /* @__PURE__ */ jsxDEV("span", { "aria-live": "polite", children: counter }, void 0, false, {
             fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-            lineNumber: 275,
+            lineNumber: 272,
             columnNumber: 21
           }, this)
         },
@@ -216,7 +213,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
         false,
         {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 267,
+          lineNumber: 264,
           columnNumber: 17
         },
         this
@@ -234,12 +231,12 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
           children: [
             /* @__PURE__ */ jsxDEV("i", { className: "fa fa-chevron-right", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 287,
+              lineNumber: 284,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.next }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 288,
+              lineNumber: 285,
               columnNumber: 21
             }, this)
           ]
@@ -248,7 +245,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
         true,
         {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 278,
+          lineNumber: 275,
           columnNumber: 17
         },
         this
@@ -265,12 +262,12 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
           children: [
             /* @__PURE__ */ jsxDEV("i", { className: "fa fa-expand", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 299,
+              lineNumber: 296,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.fullscreen }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 300,
+              lineNumber: 297,
               columnNumber: 21
             }, this)
           ]
@@ -279,7 +276,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
         true,
         {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 291,
+          lineNumber: 288,
           columnNumber: 17
         },
         this
@@ -296,12 +293,12 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
           children: [
             /* @__PURE__ */ jsxDEV("i", { className: "fa fa-sticky-note", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 312,
+              lineNumber: 309,
               columnNumber: 25
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.notes }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-              lineNumber: 313,
+              lineNumber: 310,
               columnNumber: 25
             }, this)
           ]
@@ -310,7 +307,7 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
         true,
         {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 304,
+          lineNumber: 301,
           columnNumber: 21
         },
         this
@@ -318,31 +315,31 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
       /* @__PURE__ */ jsxDEV("a", { href: exiturl, className: "btn btn-secondary mudeck-control", onClick: finish, children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-times", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 318,
+          lineNumber: 315,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.exit }, void 0, false, {
           fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-          lineNumber: 319,
+          lineNumber: 316,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-        lineNumber: 317,
+        lineNumber: 314,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 253,
+      lineNumber: 250,
       columnNumber: 13
     }, this),
     notes && notesopen && /* @__PURE__ */ jsxDEV("div", { className: "mudeck-slide-notes", id: "mudeck-slide-notes", "data-region": "mudeck-slide-notes", children: /* @__PURE__ */ jsxDEV("pre", { className: "mudeck-slide-notes-text", children: slidenotes.current[state.current - 1] || labels.nonotes }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 325,
+      lineNumber: 322,
       columnNumber: 21
     }, this) }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 324,
+      lineNumber: 321,
       columnNumber: 17
     }, this),
     overviewopen && /* @__PURE__ */ jsxDEV("div", { className: "mudeck-overview", id: "mudeck-overview", "data-region": "mudeck-overview", children: /* @__PURE__ */ jsxDEV("ul", { className: "mudeck-overview-list", children: (presenter.current?.titles() ?? []).map((title, i) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(
@@ -359,12 +356,12 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
         children: [
           /* @__PURE__ */ jsxDEV("span", { className: "mudeck-overview-number", children: i + 1 }, void 0, false, {
             fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-            lineNumber: 346,
+            lineNumber: 343,
             columnNumber: 37
           }, this),
           /* @__PURE__ */ jsxDEV("span", { className: "mudeck-overview-title", children: title }, void 0, false, {
             fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-            lineNumber: 347,
+            lineNumber: 344,
             columnNumber: 37
           }, this)
         ]
@@ -373,26 +370,26 @@ function Viewer({ parts, themecss, exiturl, labels, sync, reachedend, notes, sta
       true,
       {
         fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-        lineNumber: 336,
+        lineNumber: 333,
         columnNumber: 33
       },
       this
     ) }, i, false, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 335,
+      lineNumber: 332,
       columnNumber: 29
     }, this)) }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 333,
+      lineNumber: 330,
       columnNumber: 21
     }, this) }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-      lineNumber: 332,
+      lineNumber: 329,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/mod/mudeck/js/esm/src/viewer.tsx",
-    lineNumber: 250,
+    lineNumber: 247,
     columnNumber: 9
   }, this);
 }

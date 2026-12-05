@@ -21,7 +21,6 @@
 namespace mod_mudeck\phpunit\route\api;
 
 use core\tests\router\route_testcase;
-use GuzzleHttp\Psr7\Utils;
 use mod_mudeck\local\part;
 use mod_mudeck\route\api\part as part_route;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -72,7 +71,6 @@ final class part_test extends route_testcase {
             'DELETE',
             "/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());
@@ -88,7 +86,6 @@ final class part_test extends route_testcase {
             'DELETE',
             "/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertEquals(200, $response->getStatusCode());
@@ -112,7 +109,6 @@ final class part_test extends route_testcase {
             'DELETE',
             "/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode(['sesskey' => sesskey()])),
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());
@@ -127,8 +123,7 @@ final class part_test extends route_testcase {
         $response = $this->process_api_request(
             'DELETE',
             "/part/{$this->partids[1]}",
-            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
-            body: Utils::streamFor(json_encode([])),
+            headers: ['HTTP_ACCEPT' => 'application/json'],
         );
 
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());

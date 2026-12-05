@@ -22,11 +22,7 @@ use core\param;
 use core\router\require_login;
 use core\router\route;
 use core\router\scope\scopeset;
-use core\router\schema\objects\scalar_type;
-use core\router\schema\objects\schema_object;
 use core\router\schema\parameters\path_parameter;
-use core\router\schema\request_body;
-use core\router\schema\response\content\payload_response_type;
 use core\router\schema\response\payload_response;
 use mod_mudeck\local\session;
 use Psr\Http\Message\ResponseInterface;
@@ -55,15 +51,6 @@ class session_end {
         pathtypes: [
             new path_parameter(name: 'sessionid', type: param::INT),
         ],
-        requestbody: new request_body(
-            content: new payload_response_type(
-                schema: new schema_object(
-                    content: [
-                        'sesskey' => new scalar_type(param::ALPHANUM),
-                    ],
-                ),
-            ),
-        ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
     #[scopeset(new internal_scope())]
@@ -73,13 +60,6 @@ class session_end {
         int $sessionid,
     ): payload_response {
         global $USER;
-
-        // Browser only endpoint, requests authenticated with OAuth2 tokens or API keys have no session.
-        if (!\core\session\manager::is_session_active() && !(defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
-            throw new \core\exception\access_denied_exception('accessdenied', 'admin');
-        }
-
-        \core\router\util::require_sesskey($request);
 
         ['session' => $session, 'mudeck' => $mudeck, 'cm' => $cm, 'context' => $context, 'course' => $course]
             = session::fetch_records($sessionid, $USER->id);

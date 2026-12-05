@@ -209,8 +209,7 @@ export default function Overview({parts, themecss, labels, parturl, sesskey}: Ov
         try {
             const response = await fetch(`${parturl}${part.id}`, {
                 method: 'DELETE',
-                headers: {'Content-Type': 'application/json', 'X-Moodle-Sesskey': sesskey},
-                body: JSON.stringify({sesskey}),
+                headers: {'X-Moodle-Sesskey': sesskey},
             });
             if (!response.ok) {
                 setOrder(previous);
@@ -240,7 +239,7 @@ export default function Overview({parts, themecss, labels, parturl, sesskey}: Ov
                 const response = await fetch(`${parturl}${id}/move`, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json', 'X-Moodle-Sesskey': sesskey},
-                    body: JSON.stringify({sesskey, position}),
+                    body: JSON.stringify({position}),
                 });
                 if (!response.ok) {
                     setOrder(previous);

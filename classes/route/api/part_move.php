@@ -62,7 +62,6 @@ class part_move {
             content: new payload_response_type(
                 schema: new schema_object(
                     content: [
-                        'sesskey' => new scalar_type(param::ALPHANUM),
                         'position' => new scalar_type(param::INT),
                     ],
                 ),
@@ -76,13 +75,6 @@ class part_move {
         ResponseInterface $response,
         int $partid,
     ): payload_response {
-        // Browser only endpoint, requests authenticated with OAuth2 tokens or API keys have no session.
-        if (!\core\session\manager::is_session_active() && !(defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
-            throw new \core\exception\access_denied_exception('accessdenied', 'admin');
-        }
-
-        \core\router\util::require_sesskey($request);
-
         ['part' => $part, 'mudeck' => $mudeck, 'cm' => $cm, 'context' => $context, 'course' => $course]
             = local_part::fetch_records($partid);
 

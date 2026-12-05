@@ -150,8 +150,7 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
     try {
       const response = await fetch(`${parturl}${part.id}`, {
         method: "DELETE",
-        headers: { "Content-Type": "application/json", "X-Moodle-Sesskey": sesskey },
-        body: JSON.stringify({ sesskey })
+        headers: { "X-Moodle-Sesskey": sesskey }
       });
       if (!response.ok) {
         setOrder(previous);
@@ -176,7 +175,7 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
         const response = await fetch(`${parturl}${id}/move`, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Moodle-Sesskey": sesskey },
-          body: JSON.stringify({ sesskey, position })
+          body: JSON.stringify({ position })
         });
         if (!response.ok) {
           setOrder(previous);
@@ -201,14 +200,14 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
   if (!order.length) {
     return /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info", role: "status", children: labels.noparts }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-      lineNumber: 271,
+      lineNumber: 270,
       columnNumber: 13
     }, this);
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "mudeck-parts", children: [
     /* @__PURE__ */ jsxDEV("div", { className: "visually-hidden", "aria-live": "polite", children: announcement }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-      lineNumber: 277,
+      lineNumber: 276,
       columnNumber: 13
     }, this),
     order.map((part, index) => /* @__PURE__ */ jsxDEV(
@@ -247,14 +246,14 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                     false,
                     {
                       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                      lineNumber: 302,
+                      lineNumber: 301,
                       columnNumber: 29
                     },
                     this
                   ),
                   /* @__PURE__ */ jsxDEV("span", { className: "mudeck-part-name", children: part.name }, void 0, false, {
                     fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                    lineNumber: 306,
+                    lineNumber: 305,
                     columnNumber: 29
                   }, this)
                 ]
@@ -263,7 +262,7 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
               true,
               {
                 fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                lineNumber: 295,
+                lineNumber: 294,
                 columnNumber: 25
               },
               this
@@ -271,7 +270,7 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
             /* @__PURE__ */ jsxDEV("div", { className: "mudeck-part-actions", children: [
               /* @__PURE__ */ jsxDEV("a", { href: part.editurl, className: "btn btn-sm btn-primary", children: labels.edit }, void 0, false, {
                 fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                lineNumber: 310,
+                lineNumber: 309,
                 columnNumber: 29
               }, this),
               order.length > 1 && choosing !== part.id && /* @__PURE__ */ jsxDEV(
@@ -284,12 +283,12 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                   children: [
                     /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrows-up-down-left-right", "aria-hidden": "true" }, void 0, false, {
                       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                      lineNumber: 318,
+                      lineNumber: 317,
                       columnNumber: 37
                     }, this),
                     /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.move }, void 0, false, {
                       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                      lineNumber: 319,
+                      lineNumber: 318,
                       columnNumber: 37
                     }, this)
                   ]
@@ -298,7 +297,7 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                 true,
                 {
                   fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                  lineNumber: 312,
+                  lineNumber: 311,
                   columnNumber: 33
                 },
                 this
@@ -321,7 +320,7 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                 false,
                 {
                   fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                  lineNumber: 323,
+                  lineNumber: 322,
                   columnNumber: 33
                 },
                 this
@@ -329,17 +328,17 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
               /* @__PURE__ */ jsxDEV("a", { href: part.exporturl, className: "btn btn-sm btn-secondary", title: labels.export, children: [
                 /* @__PURE__ */ jsxDEV("i", { className: "fa fa-download", "aria-hidden": "true" }, void 0, false, {
                   fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                  lineNumber: 337,
+                  lineNumber: 336,
                   columnNumber: 33
                 }, this),
                 /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.export }, void 0, false, {
                   fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                  lineNumber: 338,
+                  lineNumber: 337,
                   columnNumber: 33
                 }, this)
               ] }, void 0, true, {
                 fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                lineNumber: 336,
+                lineNumber: 335,
                 columnNumber: 29
               }, this),
               /* @__PURE__ */ jsxDEV(
@@ -352,12 +351,12 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                   children: [
                     /* @__PURE__ */ jsxDEV("i", { className: "fa fa-trash", "aria-hidden": "true" }, void 0, false, {
                       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                      lineNumber: 346,
+                      lineNumber: 345,
                       columnNumber: 33
                     }, this),
                     /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.delete }, void 0, false, {
                       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                      lineNumber: 347,
+                      lineNumber: 346,
                       columnNumber: 33
                     }, this)
                   ]
@@ -366,31 +365,31 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                 true,
                 {
                   fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                  lineNumber: 340,
+                  lineNumber: 339,
                   columnNumber: 29
                 },
                 this
               )
             ] }, void 0, true, {
               fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-              lineNumber: 309,
+              lineNumber: 308,
               columnNumber: 25
             }, this)
           ] }, void 0, true, {
             fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-            lineNumber: 294,
+            lineNumber: 293,
             columnNumber: 21
           }, this),
           open === part.id && /* @__PURE__ */ jsxDEV("div", { className: "mudeck-part-body", id: `mudeck-part-${part.id}`, children: [
             !part.slides && /* @__PURE__ */ jsxDEV("p", { className: "text-muted", children: labels.empty }, void 0, false, {
               fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-              lineNumber: 354,
+              lineNumber: 353,
               columnNumber: 46
             }, this),
             !!part.slides && rendered[part.id] && /* @__PURE__ */ jsxDEV(Fragment, { children: [
               /* @__PURE__ */ jsxDEV("style", { children: rendered[part.id].css }, void 0, false, {
                 fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                lineNumber: 357,
+                lineNumber: 356,
                 columnNumber: 37
               }, this),
               /* @__PURE__ */ jsxDEV("ol", { className: "mudeck-thumbs", ref: thumbsref, children: rendered[part.id].slides.map((slide, index2) => /* @__PURE__ */ jsxDEV("li", { className: "mudeck-thumb", children: /* @__PURE__ */ jsxDEV(
@@ -411,14 +410,14 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                       false,
                       {
                         fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                        lineNumber: 367,
+                        lineNumber: 366,
                         columnNumber: 53
                       },
                       this
                     ),
                     /* @__PURE__ */ jsxDEV("span", { className: "mudeck-thumb-number", children: index2 + 1 }, void 0, false, {
                       fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                      lineNumber: 372,
+                      lineNumber: 371,
                       columnNumber: 53
                     }, this)
                   ]
@@ -427,27 +426,27 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
                 true,
                 {
                   fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                  lineNumber: 361,
+                  lineNumber: 360,
                   columnNumber: 49
                 },
                 this
               ) }, index2, false, {
                 fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                lineNumber: 360,
+                lineNumber: 359,
                 columnNumber: 45
               }, this)) }, void 0, false, {
                 fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-                lineNumber: 358,
+                lineNumber: 357,
                 columnNumber: 37
               }, this)
             ] }, void 0, true, {
               fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-              lineNumber: 356,
+              lineNumber: 355,
               columnNumber: 33
             }, this)
           ] }, void 0, true, {
             fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-            lineNumber: 353,
+            lineNumber: 352,
             columnNumber: 25
           }, this)
         ]
@@ -456,14 +455,14 @@ function Overview({ parts, themecss, labels, parturl, sesskey }) {
       true,
       {
         fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-        lineNumber: 279,
+        lineNumber: 278,
         columnNumber: 17
       },
       this
     ))
   ] }, void 0, true, {
     fileName: "public/mod/mudeck/js/esm/src/overview.tsx",
-    lineNumber: 276,
+    lineNumber: 275,
     columnNumber: 9
   }, this);
 }

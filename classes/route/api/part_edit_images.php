@@ -63,11 +63,6 @@ class part_edit_images {
     ): payload_response {
         global $USER;
 
-        // Browser only endpoint, requests authenticated with OAuth2 tokens or API keys have no session.
-        if (!\core\session\manager::is_session_active() && !(defined('PHPUNIT_TEST') && PHPUNIT_TEST)) {
-            throw new \core\exception\access_denied_exception('accessdenied', 'admin');
-        }
-
         $files = [];
         $fs = get_file_storage();
         $usercontext = \context_user::instance($USER->id);
