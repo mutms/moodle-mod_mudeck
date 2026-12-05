@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace mod_mudeck\route\api;
+namespace mod_mudeck\route\api\webui;
 
 use core\param;
 use core\router\route;
@@ -26,7 +26,7 @@ use core\router\schema\parameters\path_parameter;
 use core\router\schema\response\payload_response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use tool_mulib\local\router\internal_scope;
+use tool_mulib\local\router\webui_scope;
 
 /**
  * The images uploaded while editing a part, so the editor can offer them by name.
@@ -38,6 +38,7 @@ use tool_mulib\local\router\internal_scope;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[route(path: '/webui')]
 class part_edit_images {
     /**
      * Every image in one draft area, by the name the Markdown would use.
@@ -55,7 +56,7 @@ class part_edit_images {
         ],
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function images(
         ServerRequestInterface $request,
         ResponseInterface $response,

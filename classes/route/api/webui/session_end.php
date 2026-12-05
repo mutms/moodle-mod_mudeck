@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace mod_mudeck\route\api;
+namespace mod_mudeck\route\api\webui;
 
 use core\param;
 use core\router\require_login;
@@ -27,7 +27,7 @@ use core\router\schema\response\payload_response;
 use mod_mudeck\local\session;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use tool_mulib\local\router\internal_scope;
+use tool_mulib\local\router\webui_scope;
 
 /**
  * The presentation has been left, so the session stops looking live to other devices.
@@ -36,6 +36,7 @@ use tool_mulib\local\router\internal_scope;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[route(path: '/webui')]
 class session_end {
     /**
      * End the session.
@@ -53,7 +54,7 @@ class session_end {
         ],
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function end(
         ServerRequestInterface $request,
         ResponseInterface $response,

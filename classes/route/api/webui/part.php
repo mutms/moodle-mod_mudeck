@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace mod_mudeck\route\api;
+namespace mod_mudeck\route\api\webui;
 
 use core\param;
 use core\router\require_login;
@@ -27,7 +27,7 @@ use core\router\schema\response\payload_response;
 use mod_mudeck\local\part as local_part;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use tool_mulib\local\router\internal_scope;
+use tool_mulib\local\router\webui_scope;
 
 /**
  * Part REST resource.
@@ -39,6 +39,7 @@ use tool_mulib\local\router\internal_scope;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[route(path: '/webui')]
 class part {
     /**
      * Delete a part, with everything that belongs to it.
@@ -56,7 +57,7 @@ class part {
         ],
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function delete(
         ServerRequestInterface $request,
         ResponseInterface $response,

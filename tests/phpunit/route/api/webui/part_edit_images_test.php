@@ -18,10 +18,10 @@
 
 // phpcs:disable moodle.Commenting.DocblockDescription.Missing
 
-namespace mod_mudeck\phpunit\route\api;
+namespace mod_mudeck\phpunit\route\api\webui;
 
 use core\tests\router\route_testcase;
-use mod_mudeck\route\api\part_edit_images;
+use mod_mudeck\route\api\webui\part_edit_images;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -32,7 +32,7 @@ use PHPUnit\Framework\Attributes\Group;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(\mod_mudeck\route\api\part_edit_images::class)]
+#[CoversClass(\mod_mudeck\route\api\webui\part_edit_images::class)]
 #[Group('MuTMS')]
 final class part_edit_images_test extends route_testcase {
     public function setUp(): void {
@@ -86,7 +86,7 @@ final class part_edit_images_test extends route_testcase {
         // Not a picture, so it has no business inside an image.
         $this->add_draft_file($user, $draftitemid, 'slides.md', '/', '# Hello');
 
-        $response = $this->process_api_request('GET', "/part/edit/{$draftitemid}/images");
+        $response = $this->process_api_request('GET', "/webui/part/edit/{$draftitemid}/images");
 
         $this->assertEquals(200, $response->getStatusCode());
         $payload = json_decode((string)$response->getBody(), true);
@@ -105,7 +105,7 @@ final class part_edit_images_test extends route_testcase {
         $this->setUser($other);
         $this->add_class_routes_to_route_loader(part_edit_images::class);
 
-        $response = $this->process_api_request('GET', "/part/edit/{$draftitemid}/images");
+        $response = $this->process_api_request('GET', "/webui/part/edit/{$draftitemid}/images");
 
         $this->assertEquals(200, $response->getStatusCode());
         $payload = json_decode((string)$response->getBody(), true);

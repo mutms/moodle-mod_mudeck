@@ -18,11 +18,11 @@
 
 // phpcs:disable moodle.Commenting.DocblockDescription.Missing
 
-namespace mod_mudeck\phpunit\route\api;
+namespace mod_mudeck\phpunit\route\api\webui;
 
 use core\tests\router\route_testcase;
 use mod_mudeck\local\part;
-use mod_mudeck\route\api\part as part_route;
+use mod_mudeck\route\api\webui\part as part_route;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -33,7 +33,7 @@ use PHPUnit\Framework\Attributes\Group;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(\mod_mudeck\route\api\part::class)]
+#[CoversClass(\mod_mudeck\route\api\webui\part::class)]
 #[Group('MuTMS')]
 final class part_test extends route_testcase {
     /** @var \stdClass the presentation under test */
@@ -69,7 +69,7 @@ final class part_test extends route_testcase {
 
         $response = $this->process_api_request(
             'DELETE',
-            "/part/{$this->partids[1]}",
+            "/webui/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 
@@ -84,7 +84,7 @@ final class part_test extends route_testcase {
 
         $response = $this->process_api_request(
             'DELETE',
-            "/part/{$this->partids[1]}",
+            "/webui/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 
@@ -107,7 +107,7 @@ final class part_test extends route_testcase {
 
         $response = $this->process_api_request(
             'DELETE',
-            "/part/{$this->partids[1]}",
+            "/webui/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 
@@ -122,7 +122,7 @@ final class part_test extends route_testcase {
 
         $response = $this->process_api_request(
             'DELETE',
-            "/part/{$this->partids[1]}",
+            "/webui/part/{$this->partids[1]}",
             headers: ['HTTP_ACCEPT' => 'application/json'],
         );
 

@@ -91,7 +91,7 @@ final class part_edit_test extends \advanced_testcase {
         // Children are placed by the partcontainer template, the preview gets its settings in the wrapper.
         $this->assertStringContainsString('data-muform-element="partcontainer"', $html);
         $this->assertStringContainsString('data-mudeck-editor="', $html);
-        $this->assertStringContainsString('/api/rest/v2/mod_mudeck/part/edit/' . $draftitemid . '/images', $html);
+        $this->assertStringContainsString('/api/rest/v2/mod_mudeck/webui/part/edit/' . $draftitemid . '/images', $html);
         $this->assertMatchesRegularExpression('~data-mudeck-pane="media" hidden>\s*<div id="fitem_id_attachments~', $html);
     }
 }

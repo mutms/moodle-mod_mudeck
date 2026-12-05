@@ -72,7 +72,7 @@ final class partcontainer extends element {
         $config = [
             'themecss' => theme::get_custom_css(new url('/mod/mudeck')),
             'theme' => theme::resolve($this->mudeck->theme),
-            'imagesurl' => url::routed_path("/api/rest/v2/mod_mudeck/part/edit/{$draftitemid}/images")->out(false),
+            'imagesurl' => url::routed_path("/api/rest/v2/mod_mudeck/webui/part/edit/{$draftitemid}/images")->out(false),
             'mediabase' => url::make_draftfile_url($draftitemid, '/', '')->out(false),
             'labels' => [
                 'preview' => get_string('editor_preview', 'mod_mudeck'),

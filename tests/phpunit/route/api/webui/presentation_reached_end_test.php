@@ -17,10 +17,10 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 // phpcs:disable moodle.Commenting.DocblockDescription.Missing
 
-namespace mod_mudeck\phpunit\route\api;
+namespace mod_mudeck\phpunit\route\api\webui;
 
 use core\tests\router\route_testcase;
-use mod_mudeck\route\api\presentation_reached_end;
+use mod_mudeck\route\api\webui\presentation_reached_end;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -31,7 +31,7 @@ use PHPUnit\Framework\Attributes\Group;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(\mod_mudeck\route\api\presentation_reached_end::class)]
+#[CoversClass(\mod_mudeck\route\api\webui\presentation_reached_end::class)]
 #[Group('MuTMS')]
 final class presentation_reached_end_test extends route_testcase {
     /** @var \stdClass the course, with completion on */
@@ -63,7 +63,7 @@ final class presentation_reached_end_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/presentation/{$this->mudeck->cmid}/reached-end",
+            "/webui/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 
@@ -89,7 +89,7 @@ final class presentation_reached_end_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/presentation/{$this->mudeck->cmid}/reached-end",
+            "/webui/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 
@@ -105,7 +105,7 @@ final class presentation_reached_end_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/presentation/{$this->mudeck->cmid}/reached-end",
+            "/webui/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json'],
         );
 
@@ -122,7 +122,7 @@ final class presentation_reached_end_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/presentation/{$this->mudeck->cmid}/reached-end",
+            "/webui/presentation/{$this->mudeck->cmid}/reached-end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 

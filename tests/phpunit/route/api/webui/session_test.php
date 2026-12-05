@@ -18,12 +18,12 @@
 
 // phpcs:disable moodle.Commenting.DocblockDescription.Missing
 
-namespace mod_mudeck\phpunit\route\api;
+namespace mod_mudeck\phpunit\route\api\webui;
 
 use core\tests\router\route_testcase;
 use GuzzleHttp\Psr7\Utils;
 use mod_mudeck\local\session;
-use mod_mudeck\route\api\session as session_route;
+use mod_mudeck\route\api\webui\session as session_route;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Group;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(\mod_mudeck\route\api\session::class)]
+#[CoversClass(\mod_mudeck\route\api\webui\session::class)]
 #[Group('MuTMS')]
 final class session_test extends route_testcase {
     /** @var \stdClass the presentation under test */
@@ -65,7 +65,7 @@ final class session_test extends route_testcase {
 
         $response = $this->process_api_request(
             'PATCH',
-            "/session/{$this->sessionid}",
+            "/webui/session/{$this->sessionid}",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode([
                 'partid' => 12,
@@ -97,7 +97,7 @@ final class session_test extends route_testcase {
             sha1('# Hello')
         );
 
-        $response = $this->process_api_request('GET', "/session/{$this->sessionid}");
+        $response = $this->process_api_request('GET', "/webui/session/{$this->sessionid}");
         $payload = json_decode((string)$response->getBody(), true);
 
         $this->assertEquals(200, $response->getStatusCode());
@@ -120,7 +120,7 @@ final class session_test extends route_testcase {
         $this->setUser($stranger);
         $this->add_class_routes_to_route_loader(session_route::class);
 
-        $response = $this->process_api_request('GET', "/session/{$this->sessionid}");
+        $response = $this->process_api_request('GET', "/webui/session/{$this->sessionid}");
         $this->assertGreaterThanOrEqual(400, $response->getStatusCode());
     }
 
@@ -132,7 +132,7 @@ final class session_test extends route_testcase {
 
         $response = $this->process_api_request(
             'PATCH',
-            "/session/{$this->sessionid}",
+            "/webui/session/{$this->sessionid}",
             headers: ['HTTP_ACCEPT' => 'application/json'],
             body: Utils::streamFor(json_encode(['slide' => 2])),
         );

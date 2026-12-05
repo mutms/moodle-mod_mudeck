@@ -16,7 +16,7 @@
 
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
-namespace mod_mudeck\route\api;
+namespace mod_mudeck\route\api\webui;
 
 use core\param;
 use core\router\require_login;
@@ -31,7 +31,7 @@ use core\router\schema\response\payload_response;
 use mod_mudeck\local\session as local_session;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use tool_mulib\local\router\internal_scope;
+use tool_mulib\local\router\webui_scope;
 
 /**
  * Device sync session REST resource.
@@ -44,6 +44,7 @@ use tool_mulib\local\router\internal_scope;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[route(path: '/webui')]
 class session {
     /**
      * Read where the presentation is - what the notes view polls.
@@ -61,7 +62,7 @@ class session {
         ],
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function get(
         ServerRequestInterface $request,
         ResponseInterface $response,
@@ -126,7 +127,7 @@ class session {
         ),
         requirelogin: new require_login(requirelogin: true, autologinguest: false),
     )]
-    #[scopeset(new internal_scope())]
+    #[scopeset(new webui_scope())]
     public function patch(
         ServerRequestInterface $request,
         ResponseInterface $response,

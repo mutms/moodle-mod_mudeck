@@ -18,12 +18,12 @@
 
 // phpcs:disable moodle.Commenting.DocblockDescription.Missing
 
-namespace mod_mudeck\phpunit\route\api;
+namespace mod_mudeck\phpunit\route\api\webui;
 
 use core\tests\router\route_testcase;
 use mod_mudeck\local\session;
-use mod_mudeck\route\api\session as session_route;
-use mod_mudeck\route\api\session_end;
+use mod_mudeck\route\api\webui\session as session_route;
+use mod_mudeck\route\api\webui\session_end;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Group;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(\mod_mudeck\route\api\session_end::class)]
+#[CoversClass(\mod_mudeck\route\api\webui\session_end::class)]
 #[Group('MuTMS')]
 final class session_end_test extends route_testcase {
     /** @var \stdClass the presentation under test */
@@ -67,7 +67,7 @@ final class session_end_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/session/{$this->sessionid}/end",
+            "/webui/session/{$this->sessionid}/end",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
         );
 
@@ -77,7 +77,7 @@ final class session_end_test extends route_testcase {
         // A session that has ended is not one another device should still be following.
         $this->assertFalse(session::is_live($session));
 
-        $reading = $this->process_api_request('GET', "/session/{$this->sessionid}");
+        $reading = $this->process_api_request('GET', "/webui/session/{$this->sessionid}");
         $payload = json_decode((string)$reading->getBody(), true);
         $this->assertTrue($payload['ended']);
     }

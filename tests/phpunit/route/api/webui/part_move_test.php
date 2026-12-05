@@ -18,12 +18,12 @@
 
 // phpcs:disable moodle.Commenting.DocblockDescription.Missing
 
-namespace mod_mudeck\phpunit\route\api;
+namespace mod_mudeck\phpunit\route\api\webui;
 
 use core\tests\router\route_testcase;
 use GuzzleHttp\Psr7\Utils;
 use mod_mudeck\local\part;
-use mod_mudeck\route\api\part_move;
+use mod_mudeck\route\api\webui\part_move;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Group;
  * @copyright  2026 Petr Skoda
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(\mod_mudeck\route\api\part_move::class)]
+#[CoversClass(\mod_mudeck\route\api\webui\part_move::class)]
 #[Group('MuTMS')]
 final class part_move_test extends route_testcase {
     /** @var \stdClass the presentation under test */
@@ -64,7 +64,7 @@ final class part_move_test extends route_testcase {
         // The last part becomes the first.
         $response = $this->process_api_request(
             'POST',
-            "/part/{$this->partids[2]}/move",
+            "/webui/part/{$this->partids[2]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['position' => 1])),
         );
@@ -84,7 +84,7 @@ final class part_move_test extends route_testcase {
 
         $this->process_api_request(
             'POST',
-            "/part/{$this->partids[0]}/move",
+            "/webui/part/{$this->partids[0]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['position' => 9])),
         );
@@ -102,7 +102,7 @@ final class part_move_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/part/{$this->partids[2]}/move",
+            "/webui/part/{$this->partids[2]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
             body: Utils::streamFor(json_encode(['position' => 1])),
         );
@@ -116,7 +116,7 @@ final class part_move_test extends route_testcase {
 
         $response = $this->process_api_request(
             'POST',
-            "/part/{$this->partids[2]}/move",
+            "/webui/part/{$this->partids[2]}/move",
             headers: ['HTTP_ACCEPT' => 'application/json'],
             body: Utils::streamFor(json_encode(['position' => 1])),
         );
