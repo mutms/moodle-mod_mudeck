@@ -149,15 +149,16 @@ final class session {
     }
 
     /**
-     * One session, but only if it belongs to the given user.
+     * One session of the given presentation, but only if it belongs to the given user.
      *
      * @param int $sessionid
      * @param int $userid
+     * @param int $mudeckid
      * @return stdClass|null
      */
-    public static function get_own_one(int $sessionid, int $userid): ?stdClass {
+    public static function get_own_in_mudeck(int $sessionid, int $userid, int $mudeckid): ?stdClass {
         global $DB;
-        $record = $DB->get_record('mudeck_session', ['id' => $sessionid, 'userid' => $userid]);
+        $record = $DB->get_record('mudeck_session', ['id' => $sessionid, 'userid' => $userid, 'mudeckid' => $mudeckid]);
         return $record ?: null;
     }
 
@@ -174,7 +175,7 @@ final class session {
     public static function fetch_records(int $sessionid, int $userid): array {
         global $DB;
 
-        $session = self::get_own_one($sessionid, $userid);
+        $session = $DB->get_record('mudeck_session', ['id' => $sessionid, 'userid' => $userid]);
         if (!$session) {
             throw new \core\exception\moodle_exception('invalidrecord', 'error');
         }

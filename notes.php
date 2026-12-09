@@ -52,7 +52,7 @@ require_capability('mod/mudeck:syncdevices', $context);
 require_capability('mod/mudeck:fullaccess', $context);
 
 $sessionsurl = new url('/mod/mudeck/sessions.php', ['cmid' => $cm->id]);
-$thesession = session::get_own_one($sessionid, $USER->id);
+$thesession = session::get_own_in_mudeck($sessionid, $USER->id, (int)$mudeck->id);
 
 if (!$mudeck->allowdevicesync || !$thesession || !session::is_followable($thesession)) {
     redirect($sessionsurl, get_string('notes_gone', 'mod_mudeck'), null, \core\output\notification::NOTIFY_WARNING);

@@ -83,6 +83,16 @@ final class session_test extends \advanced_testcase {
         $this->assertFalse($DB->record_exists('mudeck_session', ['id' => $theirs]));
     }
 
+    public function test_a_session_is_found_only_in_its_own_presentation(): void {
+        $own = $this->add_session($this->owner->id, 100, 'Mine');
+        $theirs = $this->add_session($this->other->id, 100, 'Theirs');
+        $elsewhere = $this->getDataGenerator()->create_module('mudeck', ['course' => $this->mudeck->course]);
+
+        $this->assertSame('Mine', session::get_own_in_mudeck($own, $this->owner->id, $this->mudeck->id)->slidetitle);
+        $this->assertNull(session::get_own_in_mudeck($own, $this->owner->id, $elsewhere->id));
+        $this->assertNull(session::get_own_in_mudeck($theirs, $this->owner->id, $this->mudeck->id));
+    }
+
     public function test_turning_device_sync_off_deletes_every_session(): void {
         global $DB;
 
