@@ -26,6 +26,8 @@
 
 namespace mod_mudeck\local\form;
 
+use mod_mudeck\local\media;
+use tool_mulib\local\file_util;
 use tool_mulib\muform\element\buttons;
 use tool_mulib\muform\element\cancel;
 use tool_mulib\muform\element\filemanager;
@@ -50,5 +52,22 @@ final class part_import extends form {
         $this->add(new buttons('buttons'));
         $this->add(new submit('submit', get_string('import_submit', 'mod_mudeck')), 'buttons');
         $this->add(new cancel(), 'buttons');
+    }
+
+    #[\Override]
+    protected function validation(array $data, array &$allerrors): void {
+        if (!empty($allerrors['archive'])) {
+            return;
+        }
+        $context = $this->get_extra_data()['context'];
+        foreach ($this->get_element('archive')->get_files() as $file) {
+            if (!preg_match('/\.zip$/i', $file->get_filename())) {
+                continue;
+            }
+            $error = file_util::validate_zip($file, media::get_unpack_limit($context));
+            if ($error !== null) {
+                $allerrors['archive'][] = $error;
+            }
+        }
     }
 }

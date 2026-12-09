@@ -28,6 +28,7 @@ namespace mod_mudeck\local;
 
 use mod_mudeck\event\part_exported;
 use mod_mudeck\event\part_imported;
+use tool_mulib\local\file_util;
 
 /**
  * Pictures and other files that belong to one part.
@@ -67,6 +68,17 @@ final class media {
     }
 
     /**
+     * The most bytes an imported archive may take once unpacked.
+     *
+     * @param \context_module $context
+     * @return int
+     */
+    public static function get_unpack_limit(\context_module $context): int {
+        $course = get_course($context->get_course_context()->instanceid);
+        return file_util::get_zip_maxbytes((int)$course->maxbytes);
+    }
+
+    /**
      * Unpack a zip into a part: its Markdown becomes the slides, everything else the media.
      *
      * The archive itself is not kept - it was a way of carrying the files here, and the
@@ -75,15 +87,22 @@ final class media {
      * @param \context_module $context module context
      * @param int $partid
      * @param string $zippath the archive on disk
-     * @return string|null the Markdown it held, or null when it held no single Markdown file
+     * @return string|null the Markdown it held, or null when it held no single Markdown file or was too large
      */
     public static function unpack(\context_module $context, int $partid, string $zippath): ?string {
         global $DB;
 
+        $packer = get_file_packer('application/zip');
+
+        // The import form reports why an archive is refused, this is just the last line of defence.
+        if (file_util::validate_zip($zippath, self::get_unpack_limit($context)) !== null) {
+            return null;
+        }
+
         $tempdir = make_request_directory();
         // The packer cleans every entry name itself; asking for a boolean makes one entry
         // that failed to extract refuse the whole archive rather than import half of it.
-        if (!get_file_packer('application/zip')->extract_to_pathname($zippath, $tempdir, null, null, true)) {
+        if (!$packer->extract_to_pathname($zippath, $tempdir, null, null, true)) {
             return null;
         }
 

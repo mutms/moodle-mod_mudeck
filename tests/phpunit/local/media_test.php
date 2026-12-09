@@ -213,6 +213,29 @@ final class media_test extends \advanced_testcase {
         $this->assertNull(media::unpack($this->context, $this->partid, $zip));
     }
 
+    public function test_unpack_refuses_an_archive_too_large_once_unpacked(): void {
+        global $DB;
+        $DB->set_field('course', 'maxbytes', 1000, ['id' => $this->mudeck->course]);
+        $this->assertSame(10000, media::get_unpack_limit($this->context));
+
+        // Compresses to a few bytes, but unpacks past the limit.
+        $zip = $this->make_archive(['slides.md' => "# One\n", 'big.bin' => str_repeat('x', 10001)]);
+        $this->assertNull(media::unpack($this->context, $this->partid, $zip));
+
+        $zip = $this->make_archive(['slides.md' => "# One\n", 'big.bin' => str_repeat('x', 9000)]);
+        $this->assertSame("# One\n", media::unpack($this->context, $this->partid, $zip));
+    }
+
+    public function test_unpack_refuses_an_archive_of_too_many_files(): void {
+        $files = ['slides.md' => "# One\n"];
+        for ($i = 0; $i < \tool_mulib\local\file_util::ZIP_MAXFILES; $i++) {
+            $files["img/$i.png"] = 'x';
+        }
+        $zip = $this->make_archive($files);
+
+        $this->assertNull(media::unpack($this->context, $this->partid, $zip));
+    }
+
     public function test_export_round_trip(): void {
         $this->add_file('photo.png', '/', 'the picture');
         $content = "# Slide\n\n![](photo.png)\n";

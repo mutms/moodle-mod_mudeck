@@ -418,6 +418,20 @@ Feature: Markdown slide deck
     And I press "Import slides"
     Then I should see "These files are used in the slides but have not been uploaded yet: <b>bold</b>.png, cat.jpg"
 
+  @javascript @_file_upload
+  Scenario: A teacher cannot import a zip that unpacks too large
+    Given the following config values are set as admin:
+      | maxbytes | 10240 |
+    And I am on the "Conference" "mod_mudeck > overview" page logged in as "teacher1"
+    When I follow "Import"
+    And I upload "mod/mudeck/tests/fixtures/oversized-deck.zip" file to "Markdown or zip" muform filemanager
+    And I press the escape key
+    And I press "Import slides"
+    # The size is shown with a non-breaking space.
+    Then I should see "The zip archive takes more than 100.0"
+    And I should see "KB once unpacked."
+    And I should not see "Too big"
+
   @javascript
   Scenario: The overview shows each part as slides
     Given the following "mod_mudeck > parts" exist:

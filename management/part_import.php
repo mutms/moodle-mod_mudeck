@@ -61,15 +61,16 @@ mudeck_name_presentation_tab($PAGE);
 $PAGE->activityheader->set_hidecompletion(true);
 $PAGE->activityheader->set_description('');
 
-$form = new part_import($currenturl, []);
+$form = new part_import($currenturl, [], ['context' => $context]);
 if ($form->is_cancelled()) {
     redirect($viewurl);
 }
 if ($form->get_data()) {
+    $nothing = get_string('import_nothing', 'mod_mudeck');
     $files = $form->get_element('archive')->get_files();
     $uploaded = reset($files);
     if (!$uploaded) {
-        redirect($currenturl, get_string('import_nothing', 'mod_mudeck'), null, \core\output\notification::NOTIFY_WARNING);
+        redirect($currenturl, $nothing, null, \core\output\notification::NOTIFY_WARNING);
     }
 
     $filename = clean_filename($uploaded->get_filename());
@@ -80,7 +81,7 @@ if ($form->get_data()) {
     if ($partid === null) {
         redirect(
             $currenturl,
-            get_string('import_nothing', 'mod_mudeck'),
+            $nothing,
             null,
             \core\output\notification::NOTIFY_WARNING
         );
