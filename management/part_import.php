@@ -91,7 +91,8 @@ if ($form->get_data()) {
     if ($missing) {
         redirect(
             $viewurl,
-            get_string('part_media_missing', 'mod_mudeck', implode(', ', $missing)),
+            // The names come from the Markdown, the message is shown as HTML.
+            get_string('part_media_missing', 'mod_mudeck', s(implode(', ', $missing))),
             null,
             \core\output\notification::NOTIFY_WARNING
         );

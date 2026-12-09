@@ -384,6 +384,15 @@ Feature: Markdown slide deck
     When I am on the "Conference" "mudeck activity" page
     Then I should see "Start presentation"
 
+  @javascript @_file_upload
+  Scenario: A teacher imports slides that use pictures which are not there
+    Given I am on the "Conference" "mod_mudeck > overview" page logged in as "teacher1"
+    When I follow "Import"
+    And I upload "mod/mudeck/tests/fixtures/missing-media.md" file to "Markdown or zip" muform filemanager
+    And I press the escape key
+    And I press "Import slides"
+    Then I should see "These files are used in the slides but have not been uploaded yet: <b>bold</b>.png, cat.jpg"
+
   @javascript
   Scenario: The overview shows each part as slides
     Given the following "mod_mudeck > parts" exist:
