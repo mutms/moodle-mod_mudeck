@@ -19,7 +19,7 @@
 /**
  * Overview of the parts a presentation is made of.
  *
- * Only lists them - each action has a page of its own beside this one.
+ * Lists the parts; delete and move go through the REST API, everything else has a page of its own.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda
@@ -107,7 +107,7 @@ echo $OUTPUT->render_from_template('mod_mudeck/overview', [
     'parts' => $rows,
     'partsjson' => json_encode($rows),
     'themecssjson' => json_encode(theme::get_custom_css(new url('/mod/mudeck'))),
-    // Where a part reports its new place; the id is appended by the browser.
+    // REST URL prefix of the part resource; the browser appends the id.
     'parturljson' => json_encode(url::routed_path('/api/rest/v2/mod_mudeck/webui/part/')->out(false)),
     'sesskeyjson' => json_encode(sesskey()),
     'labelsjson' => json_encode([

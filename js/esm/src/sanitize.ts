@@ -69,7 +69,7 @@ const COMMENT = /<!--([\s\S]*?)-->/g;
  * Is this a directive line the author may keep?
  *
  * @param line one line from a comment or from the front matter
- * @return bool
+ * @returns whether the line is an allowed directive
  */
 const isAllowedDirective = (line: string): boolean => {
     const match = line.match(/^\s*(_?)([A-Za-z][\w-]*)\s*:/);
@@ -83,7 +83,7 @@ const isAllowedDirective = (line: string): boolean => {
  * Does the line look like a directive? Lines that do not are presenter notes.
  *
  * @param line
- * @return bool
+ * @returns whether the line looks like a directive
  */
 const looksLikeDirective = (line: string): boolean => /^\s*_?[A-Za-z][\w-]*\s*:/.test(line);
 
@@ -91,7 +91,7 @@ const looksLikeDirective = (line: string): boolean => /^\s*_?[A-Za-z][\w-]*\s*:/
  * Keep only allowed directives in a block of directive lines.
  *
  * @param body the inside of a comment or of the front matter
- * @return the filtered body
+ * @returns the filtered body
  */
 const filterDirectiveBlock = (body: string): string => {
     const lines = body.split('\n');
@@ -127,7 +127,7 @@ const filterDirectiveBlock = (body: string): string => {
  * Remove the directives an author may not use, and any CSS they wrote.
  *
  * @param markdown raw Markdown as written by the author
- * @return Markdown to hand to Marp
+ * @returns Markdown to hand to Marp
  */
 export function filterMarkdown(markdown: string): string {
     let out = markdown.replace(STYLEBLOCK, '').replace(STYLEOPEN, '');
@@ -198,7 +198,7 @@ let probe: HTMLElement | null = null;
  * Keep only the declarations in a style attribute that the renderer is allowed to make.
  *
  * @param value the attribute as the renderer wrote it
- * @return the declarations that may stay, possibly none
+ * @returns the declarations that may stay, possibly none
  */
 const cleanStyle = (value: string): string => {
     probe = probe ?? document.createElement('span');
@@ -263,7 +263,7 @@ let diagramcount = 0;
  * The id prefix of the diagram a node belongs to.
  *
  * @param node an element being sanitised
- * @return the prefix, or null outside a diagram
+ * @returns the prefix, or null outside a diagram
  */
 const diagramPrefix = (node: Element): string | null => {
     const svg = node.closest('svg[data-marp-mermaid]');
@@ -366,7 +366,7 @@ DOMPurify.addHook('afterSanitizeAttributes', (node: Element) => {
  * Clean the HTML Marp produced before it is put into the page.
  *
  * @param html slide markup from marp-core
- * @return sanitised markup
+ * @returns sanitised markup
  */
 export function sanitizeHtml(html: string): string {
     return DOMPurify.sanitize(html, {

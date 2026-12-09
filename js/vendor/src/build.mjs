@@ -19,10 +19,9 @@
  * Core builds plugin ES modules without bundling, so a third party library has to
  * arrive pre-bundled and registered in the import map (see classes/hook_callbacks.php).
  *
- * Four bundles: the renderer with DOMPurify, and one per optional marp-core plugin -
- * MathJax, Shiki and Mermaid - so a deck only downloads what it uses. Shiki's own
- * language table is replaced by shiki-langs.mjs, a curated list, see there, and its MathJax
- * setup gets MathJax's safe extension from mathjax-safe.mjs.
+ * Four bundles: the renderer with DOMPurify, and one each for MathJax, Shiki and Mermaid,
+ * so a deck only downloads what it uses. Shiki's language table is replaced by
+ * shiki-langs.mjs, and the MathJax setup gets the safe extension from mathjax-safe.mjs.
  *
  * Run with: npm run build:vendor - esbuild is taken from Moodle's own node_modules,
  * the plugin sits inside the tree so nothing else has to be installed for it.

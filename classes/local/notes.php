@@ -29,10 +29,8 @@ namespace mod_mudeck\local;
 /**
  * Presenter notes carried inside the Markdown.
  *
- * Marp treats an HTML comment that holds no directives as the presenter note of
- * that slide, and keeps it off the slide. Off the slide is not the same as away
- * from the viewer though - the note is still a substring of the Markdown, so it
- * has to be removed on the server for anybody who may not see it.
+ * Marp keeps notes off the slide but not out of the Markdown, so they are removed
+ * on the server for anybody who may not see them.
  */
 final class notes {
     /**
@@ -69,10 +67,8 @@ final class notes {
     /**
      * Remove presenter notes, keeping directive comments untouched.
      *
-     * Only a comment where every line is an allowed directive is kept, anything else
-     * goes - Marp shows a comment that mixes directives with prose as a note too.
-     *
-     * This does not parse Markdown, so a comment shown inside a code sample is removed as well.
+     * Only comments made entirely of allowed directives are kept. This does not parse
+     * Markdown, so a comment inside a code sample is removed too.
      *
      * @param string $markdown raw Marp Markdown
      * @return string Markdown without the notes

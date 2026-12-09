@@ -39,7 +39,7 @@ use tool_mulib\muform\element\textarea;
 use tool_mulib\muform\form;
 
 /**
- * Edit the Markdown of one part with preview of the right.
+ * Edit the Markdown of one part, with a preview on the right.
  */
 final class part_edit extends form {
     #[\Override]
@@ -48,8 +48,7 @@ final class part_edit extends form {
 
         $this->add(new partcontainer('part', $mudeck));
 
-        // Position of cursor before save, so that it can be restored
-        // when continuing editing after save.
+        // Caret position, restored when editing continues after a save.
         $this->add(new hidden('caretstart', param::INT), 'part');
         $this->add(new hidden('caretend', param::INT), 'part');
 

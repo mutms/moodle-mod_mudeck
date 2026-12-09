@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * Edit the slides of a presentation.
+ * Add or edit one part of a presentation.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda

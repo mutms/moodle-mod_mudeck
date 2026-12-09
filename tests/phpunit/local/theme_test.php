@@ -84,8 +84,7 @@ final class theme_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
 
-        // Marp registers a theme under the name in the CSS, so that is the one that has
-        // to match - whatever the author of the CSS wrote there, or did not write.
+        // Marp registers a theme under the name in its CSS, so that name is rewritten.
         $this->add('acme', 'Acme', "/* @theme somethingelse */\nsection { color: red; }");
         $this->assertStringStartsWith('/* @theme acme */', theme::get_custom_css()['acme']);
 
@@ -95,9 +94,7 @@ final class theme_test extends \advanced_testcase {
     }
 
     public function test_shipped_themes_are_registered_under_their_file_name(): void {
-        // A shipped theme whose "@theme" comment says something else - a copy somebody
-        // renamed, say - would otherwise be listed under one name and register under
-        // another, and nothing would ever pick it.
+        // A shipped theme registers under its file name, whatever its @theme comment says.
         foreach (theme::get_custom_css() as $name => $css) {
             $this->assertStringStartsWith("/* @theme {$name} */", $css);
         }
@@ -150,7 +147,7 @@ final class theme_test extends \advanced_testcase {
         theme::delete($id);
 
         $this->assertArrayNotHasKey('acme', theme::get_menu());
-        // The deck still names it, and falls back to Marp's own look.
+        // The deck still names it, and resolves to the site default.
         $this->assertSame('acme', $DB->get_field('mudeck', 'theme', ['id' => $mudeck->id]));
     }
 
@@ -158,8 +155,7 @@ final class theme_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
 
-        // Nothing chosen resolves to the site's theme, and keeps resolving to it when
-        // the site changes its mind - which is the point of not choosing.
+        // Nothing chosen resolves to the site's theme, also after the site changes it.
         $this->assertSame(theme::DEFAULTTHEME, theme::resolve(''));
         $this->add('acme', 'Acme');
         set_config('defaulttheme', 'acme', 'mod_mudeck');

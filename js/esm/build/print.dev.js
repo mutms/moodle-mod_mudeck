@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { jsxDEV } from "react/jsx-dev-runtime";
 /**
- * Printable copy of the presentation: one slide per page, with the speaker notes underneath.
+ * Printable copy of the presentation: one slide per page, with the speaker notes underneath in the presenter copy.
  *
  * @module     mod_mudeck/print
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

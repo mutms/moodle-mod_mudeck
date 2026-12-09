@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * Part of a presentation replaced by an uploaded archive.
+ * Part of a presentation created from an uploaded file.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda
@@ -27,7 +27,7 @@
 namespace mod_mudeck\event;
 
 /**
- * Part of a presentation replaced by an uploaded archive.
+ * Part of a presentation created from an uploaded file.
  */
 final class part_imported extends part_base {
     #[\Override]

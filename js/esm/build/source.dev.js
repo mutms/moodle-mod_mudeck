@@ -31,6 +31,16 @@ function fenceAfter(line, fence) {
   return fence === marker ? null : fence;
 }
 __name(fenceAfter, "fenceAfter");
+function fencedLines(lines) {
+  let fence = null;
+  return lines.map((line) => {
+    const opened = fenceAfter(line, fence);
+    const inside = fence !== null || opened !== null;
+    fence = opened;
+    return inside;
+  });
+}
+__name(fencedLines, "fencedLines");
 function slideBreaks(text) {
   const front = text.match(FRONTMATTER);
   let at = front ? front[0].length : 0;
@@ -70,6 +80,7 @@ function slideEnd(text, slide) {
 }
 __name(slideEnd, "slideEnd");
 export {
+  fencedLines,
   isBreak,
   opensBreak,
   slideBreaks,

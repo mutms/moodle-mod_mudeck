@@ -41,9 +41,7 @@ final class session {
     /**
      * Is this session still worth following on another device?
      *
-     * Three ways a session is done with: it went quiet, it reached the end of the
-     * presentation, or the slides were edited underneath it - in the last case the other
-     * device cannot show what is on screen, so offering it notes would be a lie.
+     * A session is over when it went quiet, reached the end, or its part was edited since.
      *
      * @param stdClass $session
      * @return bool
@@ -102,10 +100,7 @@ final class session {
     }
 
     /**
-     * Start a session - one per press of the start button.
-     *
-     * Reusing a session that is already open would be an optimisation; for now every
-     * show is its own row and the user deletes what they no longer want.
+     * Start a session, one per press of the start button.
      *
      * @param int $mudeckid
      * @param int $userid
@@ -126,8 +121,7 @@ final class session {
     /**
      * The show is over.
      *
-     * Leaving the presentation says so, rather than letting the session look live for
-     * half an hour after the speaker has walked away from the lectern.
+     * Marks the session ended so it stops looking live.
      *
      * @param stdClass $session
      */
@@ -248,8 +242,7 @@ final class session {
     /**
      * Delete every session of a presentation.
      *
-     * Used when device sync is switched off - without the feature there is nothing to
-     * show the rows in, so keeping them would only be data nobody asked for.
+     * Used when device sync is switched off.
      *
      * @param int $mudeckid
      */

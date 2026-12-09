@@ -19,9 +19,7 @@
 /**
  * Download one part as an archive.
  *
- * The archive is the same shape the import understands, so a part moves between
- * Moodle sites by downloading it here and uploading it there. A full export of a
- * whole presentation is a separate thing and comes later.
+ * The archive is what the import reads, so a part can move between sites.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda

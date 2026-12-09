@@ -149,7 +149,7 @@ function mudeck_supports($feature) {
  * Serve the files used by slides.
  *
  * @param stdClass $course
- * @param cm_info $cm
+ * @param stdClass $cm
  * @param context $context
  * @param string $filearea
  * @param array $args
@@ -189,7 +189,7 @@ function mudeck_pluginfile($course, $cm, $context, $filearea, $args, $forcedownl
         return false;
     }
 
-    // Note: SVG files are force downloaded autoamtically for security reasons.
+    // Note: SVG files are force downloaded automatically for security reasons.
     send_stored_file($file, DAYSECS, 0, $forcedownload, $options);
 }
 

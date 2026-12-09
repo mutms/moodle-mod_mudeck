@@ -19,8 +19,8 @@
 /**
  * Markdown slide deck welcome page.
  *
- * This is deliberately not the show - the presentation only ever starts when
- * somebody asks for it, so that opening the activity records nothing.
+ * The presentation only starts when asked for, so opening the activity does not
+ * count as viewing it for completion.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda
@@ -63,7 +63,7 @@ mudeck_name_presentation_tab($PAGE);
 $playableparts = \mod_mudeck\local\part::get_playable($mudeck->id);
 $allparts = \mod_mudeck\local\part::get_all($mudeck->id);
 
-// The first visible part, notes stripped, is enough to draw the first slide as the poster.
+// The first part with slides, notes stripped, is enough to draw the first slide as the poster.
 $hasslides = false;
 $poster = null;
 if ($playableparts) {

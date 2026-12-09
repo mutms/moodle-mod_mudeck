@@ -16,7 +16,7 @@
 /**
  * The parts of a presentation, shown as slide thumbnails.
  *
- * Every action is an ordinary link, so the server-rendered list works until this mounts.
+ * The server-rendered list uses plain links, so it works until this mounts.
  *
  * @module     mod_mudeck/overview
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

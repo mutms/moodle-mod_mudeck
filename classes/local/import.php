@@ -57,7 +57,7 @@ final class import {
      * @param \context_module $context
      * @param string $filepath where the uploaded file is on disk
      * @param string $filename what it was called, which decides how it is read
-     * @return int|null new part id, or null when an archive held no single Markdown file
+     * @return int|null new part id, or null when the file was not accepted or held no single Markdown file
      */
     public static function from_file(
         stdClass $mudeck,

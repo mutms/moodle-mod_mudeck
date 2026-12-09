@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { renderPart } from "./render";
 import { caretPoint } from "./caret";
-import { isBreak, opensBreak, slideEnd } from "./source";
+import { fencedLines, isBreak, opensBreak, slideEnd } from "./source";
 const SPLITKEY = "mudeck-editor-split";
 const LEASTHEIGHT = 200;
 const NOTICEFOR = 5e3;
@@ -65,13 +65,14 @@ function withMarker(text, caret) {
     marked[at] = `${marked[at]}${MARKER}`;
     return marked.join("\n");
   }, "mark");
-  const breaks = lines.map((line, at) => isBreak(line, at === 0 || opensBreak(lines[at - 1]), null));
+  const fenced = fencedLines(lines);
+  const breaks = lines.map((line, at) => !fenced[at] && isBreak(line, at === 0 || opensBreak(lines[at - 1]), null));
   const from = Math.min(index, lines.length - 1);
   for (let at = from; at >= 0; at--) {
     if (breaks[at]) {
       break;
     }
-    if (HEADING.test(lines[at])) {
+    if (!fenced[at] && HEADING.test(lines[at])) {
       return mark(at);
     }
   }
@@ -79,7 +80,7 @@ function withMarker(text, caret) {
     if (breaks[at]) {
       break;
     }
-    if (HEADING.test(lines[at])) {
+    if (!fenced[at] && HEADING.test(lines[at])) {
       return mark(at);
     }
   }
@@ -428,12 +429,12 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
       children: [
         /* @__PURE__ */ jsxDEV("i", { className: `fa fa-${full ? "compress" : "expand"}`, "aria-hidden": "true" }, void 0, false, {
           fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-          lineNumber: 617,
+          lineNumber: 618,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.fullscreen }, void 0, false, {
           fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-          lineNumber: 618,
+          lineNumber: 619,
           columnNumber: 13
         }, this)
       ]
@@ -442,7 +443,7 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
     true,
     {
       fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-      lineNumber: 610,
+      lineNumber: 611,
       columnNumber: 9
     },
     this
@@ -471,7 +472,7 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
       false,
       {
         fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-        lineNumber: 626,
+        lineNumber: 627,
         columnNumber: 13
       },
       this
@@ -499,7 +500,7 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
           false,
           {
             fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-            lineNumber: 653,
+            lineNumber: 654,
             columnNumber: 25
           },
           this
@@ -509,14 +510,14 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
       false,
       {
         fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-        lineNumber: 644,
+        lineNumber: 645,
         columnNumber: 17
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("style", { children: css }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-      lineNumber: 668,
+      lineNumber: 669,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("ol", { className: "mudeck-editor-strip", ref: stripref, children: slides.map((slide, index) => /* @__PURE__ */ jsxDEV(
@@ -528,7 +529,7 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
         children: [
           /* @__PURE__ */ jsxDEV("div", { className: "mudeck-editor-slide-box marpit", dangerouslySetInnerHTML: { __html: slide } }, void 0, false, {
             fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-            lineNumber: 679,
+            lineNumber: 680,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -540,7 +541,7 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
               onClick: () => goToSlide(index),
               children: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: labels.slide.replace("{$a}", String(index + 1)) }, void 0, false, {
                 fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-                lineNumber: 686,
+                lineNumber: 687,
                 columnNumber: 29
               }, this)
             },
@@ -548,14 +549,14 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
             false,
             {
               fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-              lineNumber: 680,
+              lineNumber: 681,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("span", { className: "mudeck-editor-number", children: labels.slide.replace("{$a}", String(index + 1)) }, void 0, false, {
             fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-            lineNumber: 690,
+            lineNumber: 691,
             columnNumber: 25
           }, this)
         ]
@@ -564,18 +565,18 @@ function Editor({ themecss, theme, labels, imagesurl, mediabase, textarea, caret
       true,
       {
         fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-        lineNumber: 672,
+        lineNumber: 673,
         columnNumber: 21
       },
       this
     )) }, void 0, false, {
       fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-      lineNumber: 670,
+      lineNumber: 671,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/mod/mudeck/js/esm/src/editor.tsx",
-    lineNumber: 623,
+    lineNumber: 624,
     columnNumber: 9
   }, this);
 }

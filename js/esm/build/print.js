@@ -1,5 +1,5 @@
 import{useEffect as p,useRef as k,useState as v}from"react";import{renderParts as N}from"./render";import{jsx as t,jsxs as r}from"react/jsx-runtime";/**
- * Printable copy of the presentation: one slide per page, with the speaker notes underneath.
+ * Printable copy of the presentation: one slide per page, with the speaker notes underneath in the presenter copy.
  *
  * @module     mod_mudeck/print
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

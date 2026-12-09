@@ -42,8 +42,8 @@ A page is React or plain, never both.
   `/api/rest/v2/...`, or it breaks on servers without the rewrite.
 - Comments are short and factual: one line inline, one or two sentences in a docblock,
   JSDoc `@param`/`@returns` kept. No history, no alternatives, no em dashes.
-- Strings live in `lang/en`, `lang/cs` and `lang/de`; add all three. Translations follow
-  `admin/tool/mulib/docs/translations.md`.
+- Strings live in `lang/en` with translations in every other pack under `lang/`; add each
+  string to all of them. Translations follow `admin/tool/mulib/docs/translations.md`.
 
 ## Security boundary
 
@@ -51,7 +51,10 @@ Authors may be students. Nothing they type and nothing Marp makes of it is trust
 The rendered HTML, inline styles and SVG go through `js/esm/src/sanitize.ts`; the
 deck stylesheet never comes from the author's render (`render.ts`). Read the docblock
 in `sanitize.ts` before touching either, and extend allowlists with a pattern, never
-by dropping a check. Site themes are trusted CSS and need `mod/mudeck:managethemes`,
+by dropping a check. Ids are removed from slides, they could clash with the page.
+Speaker notes are stripped on the server (`classes/local/notes.php`) before Markdown
+reaches anybody who may not see them; the stripping is best effort and the authors
+are told not to keep secrets in notes. Site themes are trusted CSS and need `mod/mudeck:managethemes`,
 which no role holds by default.
 
 Nothing is ever written to the database or the file store without a real logged-in
@@ -61,7 +64,7 @@ upload. Do not add a write path for anonymous users, however small the ticket.
 ## Commands
 
 Run from `/srv/projects/moodle53` unless noted. The short commands (`phpunit`,
-`phpunit-init`, `phpunit-util`, `behat`, `behat-init`, `mdl-cache-purge`) are helper
+`phpunit-init`, `phpunit-util`, `behat`, `behat-init`, `grunt`, `mdl-cache-purge`) are helper
 scripts from [mpd](https://github.com/mutms/mpd), the maintainer's VM-based development
 environment, found in `/opt/mpd/assets/vm/project_types/moodle/bin`. Each is a thin
 wrapper: `phpunit` runs `php vendor/bin/phpunit` from the Moodle root, `phpunit-util`
@@ -72,7 +75,7 @@ underlying Moodle commands instead; the helper name tells you which one. In an m
 
 | Task                   | Command                                   | Note                                                                                                            |
 |------------------------|-------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| build ES modules       | `npx grunt esm --root=public/mod/mudeck`  | needs Node 22: `PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH`; Node 24 is refused                           |
+| build ES modules       | `grunt esm --root=public/mod/mudeck`      | the helper selects Node from Moodle's `.nvmrc`; with plain `npx grunt` run `nvm use` first                      |
 | lint ES modules        | `npx eslint public/mod/mudeck/js/esm/src` | must exit 0; CI's grunt step does not lint ESM                                                                  |
 | PHP code checker       | `mpci phpcs public/mod/mudeck`            | CI runs it with zero warnings allowed; run before pushing                                                       |
 | rebuild vendor bundles | `npm run build:vendor` in the plugin dir  | only when a dependency changes                                                                                  |

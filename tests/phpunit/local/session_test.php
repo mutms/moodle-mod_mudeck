@@ -194,7 +194,7 @@ final class session_test extends \advanced_testcase {
     }
 
     /**
-     * Write one session straight into the table - nothing creates them yet.
+     * Write one session straight into the table, with a chosen start time.
      *
      * @param int $userid
      * @param int $started

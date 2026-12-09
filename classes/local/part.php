@@ -75,9 +75,7 @@ final class part {
     }
 
     /**
-     * The single part of a presentation.
-     *
-     * Only one part per presentation is supported for now, more come with the part modes.
+     * The first part of a presentation.
      *
      * @param int $mudeckid
      * @return stdClass|null
@@ -340,7 +338,7 @@ final class part {
     }
 
     /**
-     * Create or update the single part of a presentation.
+     * Create a part, or update the given one.
      *
      * @param stdClass $mudeck
      * @param stdClass|null $part existing part or null to create one
@@ -351,8 +349,7 @@ final class part {
     public static function save(stdClass $mudeck, ?stdClass $part, string $name, string $content): int {
         global $DB, $USER;
 
-        // Two people editing the same part is last save wins, deliberately: one whole
-        // version survives instead of two halves of one.
+        // Concurrent edits: the last save wins.
 
         $now = time();
         $record = new stdClass();

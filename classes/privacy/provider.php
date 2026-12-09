@@ -37,8 +37,8 @@ use core_privacy\local\request\writer;
 /**
  * What mod_mudeck stores about a user, and how to get rid of it.
  *
- * Four things are personal: a viewing session says when somebody watched and how far
- * they got, a completion record says they reached the end, and a part or a site theme
+ * Four things are personal: a device sync session says when somebody presented and which
+ * slide they were on, a completion record says they reached the end, and a part or a site theme
  * remembers who saved it last. Parts and themes are content, so they stay when a user
  * is forgotten - only the link to the user goes.
  */

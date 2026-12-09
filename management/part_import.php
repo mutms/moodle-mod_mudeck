@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * Add a part by importing one archive.
+ * Add a part from an uploaded Markdown file or zip archive.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda

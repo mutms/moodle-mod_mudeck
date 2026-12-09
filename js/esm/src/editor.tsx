@@ -26,7 +26,7 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {renderPart} from './render';
 import {caretPoint} from './caret';
-import {isBreak, opensBreak, slideEnd} from './source';
+import {fencedLines, isBreak, opensBreak, slideEnd} from './source';
 
 /** Session storage key for the split position. */
 const SPLITKEY = 'mudeck-editor-split';
@@ -157,15 +157,16 @@ function withMarker(text: string, caret: number): string | null {
         return marked.join('\n');
     };
 
-    // The isBreak helper handles code fences and setext underlines the same way Marp does.
-    const breaks = lines.map((line, at) => isBreak(line, at === 0 || opensBreak(lines[at - 1]), null));
+    // Lines in code fences are neither slide breaks nor headings.
+    const fenced = fencedLines(lines);
+    const breaks = lines.map((line, at) => !fenced[at] && isBreak(line, at === 0 || opensBreak(lines[at - 1]), null));
 
     const from = Math.min(index, lines.length - 1);
     for (let at = from; at >= 0; at--) {
         if (breaks[at]) {
             break;
         }
-        if (HEADING.test(lines[at])) {
+        if (!fenced[at] && HEADING.test(lines[at])) {
             return mark(at);
         }
     }
@@ -173,7 +174,7 @@ function withMarker(text: string, caret: number): string | null {
         if (breaks[at]) {
             break;
         }
-        if (HEADING.test(lines[at])) {
+        if (!fenced[at] && HEADING.test(lines[at])) {
             return mark(at);
         }
     }

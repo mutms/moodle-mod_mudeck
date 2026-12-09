@@ -4,6 +4,6 @@
  *
  * @module     mod_mudeck/source
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */const a=/^\s*---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/,f=/^[ \t]{0,3}(\x60{3,}|~{3,})/,g=/^[ \t]{0,3}(-{3,}|_{3,}|\*{3,})[ \t]*$/,h=/^[ \t]{0,3}([#>|]|[-*+][ \t]|\d+[.)][ \t])/;function b(n,e,t){return t===null&&e&&g.test(n)}function m(n){return n.trim()===""||h.test(n)}function p(n,e){const t=n.match(f);if(!t)return e;const s=t[1].slice(0,3);return e===null?s:e===s?null:e}function d(n){const e=n.match(a);let t=e?e[0].length:0;const s=[];let r=null,l=!0;for(;t<=n.length;){const o=n.indexOf(`
-`,t),c=o===-1?n.length:o,i=n.slice(t,c).replace(/\r$/,""),u=p(i,r);if(u!==r?(r=u,l=!1):b(i,l,r)?(s.push(t),l=!1):l=m(i),o===-1)break;t=o+1}return s}function k(n,e){const t=d(n),s=Math.min(Math.max(e,1),t.length+1);if(s>t.length)return n.length;const r=t[s-1];return r>0&&n.charAt(r-1)===`
-`?r-1:r}export{b as isBreak,m as opensBreak,d as slideBreaks,k as slideEnd};
+ */const f=/^\s*---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/,g=/^[ \t]{0,3}(\x60{3,}|~{3,})/,h=/^[ \t]{0,3}(-{3,}|_{3,}|\*{3,})[ \t]*$/,b=/^[ \t]{0,3}([#>|]|[-*+][ \t]|\d+[.)][ \t])/;function m(n,e,t){return t===null&&e&&h.test(n)}function p(n){return n.trim()===""||b.test(n)}function c(n,e){const t=n.match(g);if(!t)return e;const r=t[1].slice(0,3);return e===null?r:e===r?null:e}function k(n){let e=null;return n.map(t=>{const r=c(t,e),l=e!==null||r!==null;return e=r,l})}function d(n){const e=n.match(f);let t=e?e[0].length:0;const r=[];let l=null,s=!0;for(;t<=n.length;){const o=n.indexOf(`
+`,t),a=o===-1?n.length:o,i=n.slice(t,a).replace(/\r$/,""),u=c(i,l);if(u!==l?(l=u,s=!1):m(i,s,l)?(r.push(t),s=!1):s=p(i),o===-1)break;t=o+1}return r}function E(n,e){const t=d(n),r=Math.min(Math.max(e,1),t.length+1);if(r>t.length)return n.length;const l=t[r-1];return l>0&&n.charAt(l-1)===`
+`?l-1:l}export{k as fencedLines,m as isBreak,p as opensBreak,d as slideBreaks,E as slideEnd};

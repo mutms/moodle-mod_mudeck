@@ -47,7 +47,7 @@ const startViewTransition = (document as Document & {startViewTransition?: (chan
  * What an element is, for matching it across two slides.
  *
  * @param el
- * @return a key, or null for elements not worth matching
+ * @returns a key, or null for elements not worth matching
  */
 const sharedKey = (el: Element): string | null => {
     if (el instanceof HTMLImageElement) {
@@ -63,7 +63,7 @@ const sharedKey = (el: Element): string | null => {
  *
  * @param from the slide on screen
  * @param to the slide about to be shown
- * @return the elements named, to be unnamed once the transition is over
+ * @returns the elements named, to be unnamed once the transition is over
  */
 const tagShared = (from: HTMLElement, to: HTMLElement): HTMLElement[] => {
     const candidates = (slide: HTMLElement) => Array.from(slide.querySelectorAll<HTMLElement>('img, h1, h2, h3'));
@@ -110,7 +110,7 @@ export type Presenter = {
  * Whether the target is an interactive control rather than the slide.
  *
  * @param target
- * @return bool
+ * @returns whether it is
  */
 const isInteractive = (target: EventTarget | null): boolean => {
     const el = target instanceof Element ? target.closest('a,button,input,select,textarea,summary,[role=button]') : null;
@@ -123,7 +123,7 @@ const isInteractive = (target: EventTarget | null): boolean => {
  * A focused button must not, or pressing the fullscreen control would leave the deck unresponsive.
  *
  * @param target
- * @return bool
+ * @returns whether it is
  */
 const isTextEntry = (target: EventTarget | null): boolean => {
     if (!(target instanceof Element)) {
@@ -136,7 +136,7 @@ const isTextEntry = (target: EventTarget | null): boolean => {
  * Whether the target is a button or link that space and enter belong to.
  *
  * @param target
- * @return bool
+ * @returns whether it is
  */
 const isActivatable = (target: EventTarget | null): boolean => {
     if (!(target instanceof Element)) {
@@ -150,7 +150,7 @@ const isActivatable = (target: EventTarget | null): boolean => {
  *
  * @param container element holding the rendered slides
  * @param onState called whenever the shown slide changes
- * @return controller used by the surrounding chrome
+ * @returns controller used by the surrounding chrome
  */
 export function mountPresenter(container: HTMLElement, onState: (state: PresenterState) => void): Presenter {
     const slides = Array.from(container.querySelectorAll<HTMLElement>('section'));

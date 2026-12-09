@@ -14,7 +14,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Printable copy of the presentation: one slide per page, with the speaker notes underneath.
+ * Printable copy of the presentation: one slide per page, with the speaker notes underneath in the presenter copy.
  *
  * @module     mod_mudeck/print
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

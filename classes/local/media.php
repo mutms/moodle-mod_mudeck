@@ -81,13 +81,12 @@ final class media {
     /**
      * Unpack a zip into a part: its Markdown becomes the slides, everything else the media.
      *
-     * The archive itself is not kept - it was a way of carrying the files here, and the
-     * files are now in the part.
+     * The archive itself is not kept, only its contents.
      *
      * @param \context_module $context module context
      * @param int $partid
      * @param string $zippath the archive on disk
-     * @return string|null the Markdown it held, or null when it held no single Markdown file or was too large
+     * @return string|null the Markdown it held, or null when the archive was refused or held no single Markdown file
      */
     public static function unpack(\context_module $context, int $partid, string $zippath): ?string {
         global $DB;
@@ -183,7 +182,7 @@ final class media {
     }
 
     /**
-     * Pack a presentation into one archive: the Markdown plus everything it uses.
+     * Pack a part into one archive: the Markdown plus everything it uses.
      *
      * This is the shape unpack() expects, so an archive downloaded from one site can
      * simply be uploaded into another.
@@ -212,9 +211,7 @@ final class media {
     /**
      * File names the Markdown refers to but which have not been uploaded.
      *
-     * A deck written elsewhere - by hand or by an AI assistant - usually arrives before
-     * its pictures do, so the author is told exactly which ones are still missing
-     * instead of finding broken images during the presentation.
+     * Lets the author see which pictures are still missing before the presentation.
      *
      * @param string $markdown raw Markdown as stored
      * @param \context $context module context
@@ -349,11 +346,8 @@ final class media {
     /**
      * Bring file references back to bare names before the Markdown is stored.
      *
-     * The stored form is plain Markdown with file names relative to the part - the same
-     * shape the export has. A reference that reaches the same files by another route is
-     * turned back into the bare name: a URL of the draft area the editor previewed from,
-     * which stops working once the draft expires; a pluginfile URL of the part's own
-     * area; or Moodle's @@PLUGINFILE@@ token. Anything else is left as written.
+     * The stored form uses bare names relative to the part; draft URLs, the part's pluginfile
+     * URLs and @@PLUGINFILE@@ are turned back into them.
      *
      * @param string $markdown Markdown as submitted
      * @param \context $context module context

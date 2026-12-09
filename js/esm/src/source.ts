@@ -75,6 +75,22 @@ function fenceAfter(line: string, fence: string | null): string | null {
 }
 
 /**
+ * Which lines belong to a code fence, the fence lines included.
+ *
+ * @param lines the Markdown split into lines
+ * @returns one flag per line
+ */
+export function fencedLines(lines: string[]): boolean[] {
+    let fence: string | null = null;
+    return lines.map((line) => {
+        const opened = fenceAfter(line, fence);
+        const inside = fence !== null || opened !== null;
+        fence = opened;
+        return inside;
+    });
+}
+
+/**
  * Where every slide break line starts.
  *
  * @param text the Markdown as written

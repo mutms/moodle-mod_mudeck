@@ -85,8 +85,8 @@ $capabilities = [
         ],
     ],
 
-    /* Follow own presentation from another device. Technically this tracks what user does
-       so by default teachers only, they are most likely the ones presenting to others. */
+    /* Follow own presentation from another device. It records the user's position,
+       so only teachers have it by default. */
     'mod/mudeck:syncdevices' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_MODULE,
@@ -99,10 +99,7 @@ $capabilities = [
     /*
      * Add and edit the site's own Marp themes.
      *
-     * The CSS written here is served to everybody who sees any presentation on the site
-     * and is trusted by definition - which is precisely what deck authors are never
-     * allowed. So no archetype holds this: an administrator has it, and any other role
-     * has to be given it deliberately.
+     * The CSS is trusted and served with every presentation, so no archetype has it.
      */
     'mod/mudeck:managethemes' => [
         'riskbitmask' => RISK_XSS,

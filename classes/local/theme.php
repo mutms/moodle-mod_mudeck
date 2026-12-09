@@ -71,8 +71,7 @@ final class theme {
     /**
      * The themes an activity may choose from, starting with not choosing at all.
      *
-     * An activity that picks nothing follows the site, so changing the site's theme later
-     * changes it too - which is what a site-wide default is for.
+     * An activity that picks nothing follows the site's current default.
      *
      * @return array theme name => human readable name, keyed '' for the site's choice
      */
@@ -123,10 +122,7 @@ final class theme {
     /**
      * Put the short name into the CSS, where Marp looks for it.
      *
-     * Marp registers a theme under the name in its own "@theme" comment rather than
-     * under anything we say, so pasted CSS would otherwise arrive under whatever name it
-     * was written with - or under none at all. The header is rewritten on the way in, and
-     * the short name stays the one true name.
+     * Marp registers a theme under its "@theme" comment, so the header is rewritten to the short name.
      *
      * @param string $css as written
      * @param string $shortname
@@ -169,8 +165,7 @@ final class theme {
     /**
      * Remove one of the site's themes.
      *
-     * Presentations naming it are left alone: they fall back to Marp's own look, which
-     * says more than refusing to let a site tidy up its themes ever would.
+     * Presentations naming it are left alone and fall back to the site default.
      *
      * @param int $id
      */
@@ -219,10 +214,7 @@ final class theme {
             if ($content === false) {
                 continue;
             }
-            // The file name is the name of the theme, so the header inside the CSS is
-            // made to agree with it - a shipped theme whose comment says something else
-            // would register under that other name and be unusable by the one it is
-            // listed under.
+            // The file name is the theme name, so the @theme header is rewritten to match.
             $content = self::normalise_css($content, $name);
             $css[$name] = str_replace('%%WWWROOT%%', (string)$pluginbase, $content);
         }
@@ -258,10 +250,7 @@ final class theme {
     /**
      * The theme to actually use, given the one that was asked for.
      *
-     * Themes come and go - a site theme is deleted, a deck is restored from another
-     * site, somebody mistypes a name in the front matter - and a presentation must never
-     * be left with nothing. So a name that means nothing here falls back to what the site
-     * chose, and that to Marp's own.
+     * An unknown name falls back to the site default, and that to Marp's own theme.
      *
      * @param string|null $name what the deck or the activity asked for
      * @return string a theme that exists

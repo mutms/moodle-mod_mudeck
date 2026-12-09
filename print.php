@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * The whole presentation on paper, notes and all.
+ * The whole presentation as a printable handout, without notes.
  *
  * @package    mod_mudeck
  * @copyright  2026 Petr Skoda

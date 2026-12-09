@@ -53,7 +53,8 @@ Three slides. Copy it into a new activity, press **Start presentation**, and see
 * **Pictures** — upload them with your slides, then use their file name:
   `![](cat.jpg)`. For a full-slide background, write `![bg](cat.jpg)`.
 * **Speaker notes** — anything between `<!--` and `-->` is shown only to you,
-  never to students: `<!-- Ask them to guess the third one. -->`
+  not to students: `<!-- Ask them to guess the third one. -->`. Still, don't keep
+  real secrets such as quiz answers in notes.
 * **Themes** — choose one when you set up the activity. Your site may offer extra ones.
 * **Maths** — put a formula between dollar signs: `$x^2$` inside a sentence, or
   `$$ ... $$` on lines of its own for a big one.
@@ -82,11 +83,12 @@ from your computer.
 
 ## Good to know
 
-* Everything is one text file, so you can search it, reorder slides by cut and paste,
-  and download or upload a whole presentation as a zip.
+* Each section of a presentation is one text file, so you can search it, reorder slides
+  by cut and paste, and download or upload it as a zip together with its pictures.
 * Students see the slides but not your notes. You can let them see the notes later if you
   want the deck to serve as revision material.
-* It is safe to let students write slides too. Nothing an author types can break the page.
+* It is safe to let students write slides too. Nothing an author types can run scripts
+  in the page.
 * Screen readers work well, because slides are real web pages, not pictures of text.
 * Already using [Marp](https://marp.app/) in VS Code? The same files work here, both ways.
 

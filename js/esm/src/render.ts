@@ -169,7 +169,7 @@ const transitionDirective = (md: MarkdownIt): void => {
  * Create a renderer with the deck's options, plugins and site themes registered.
  *
  * @param plugins the plugin factories the deck needs
- * @param themecss CSS of the themes shipped with the plugin, keyed by name
+ * @param themecss CSS of the shipped and site themes, keyed by name
  * @returns a Marp instance, and the theme names it will answer to
  */
 function createMarp(plugins: MarpPlugin[], themecss: Record<string, string>): {marp: Marp; known: string[]} {
@@ -209,7 +209,8 @@ type RenderedWithNeeds = RenderedPart & {needs: Needs; theme: string};
  *
  * @param markdown raw Marp Markdown
  * @param theme Marp theme name
- * @param themecss CSS of the themes shipped with the plugin, keyed by name
+ * @param themecss CSS of the shipped and site themes, keyed by name
+ * @returns the rendered part, the plugins it needed and the theme it used
  */
 async function renderOne(markdown: string, theme: string, themecss: Record<string, string>): Promise<RenderedWithNeeds> {
     const safe = filterMarkdown(markdown);
@@ -243,7 +244,7 @@ async function renderOne(markdown: string, theme: string, themecss: Record<strin
  *
  * @param markdown raw Marp Markdown
  * @param theme Marp theme name
- * @param themecss CSS of the themes shipped with the plugin, keyed by name
+ * @param themecss CSS of the shipped and site themes, keyed by name
  * @returns slide HTML and the theme CSS
  */
 export async function renderPart(markdown: string, theme: string, themecss: Record<string, string> = {}): Promise<RenderedPart> {
@@ -264,7 +265,7 @@ export type PartSource = {
  * Parts are rendered separately so directives cannot leak between them; only the slide markup is joined.
  *
  * @param parts the parts in the order they are shown
- * @param themecss CSS of the themes shipped with the plugin, keyed by name
+ * @param themecss CSS of the shipped and site themes, keyed by name
  * @returns the slides of the whole presentation and the CSS to go with them
  */
 export async function renderParts(parts: PartSource[], themecss: Record<string, string> = {}): Promise<RenderedDeck> {
