@@ -21,7 +21,8 @@
  *
  * Four bundles: the renderer with DOMPurify, and one per optional marp-core plugin -
  * MathJax, Shiki and Mermaid - so a deck only downloads what it uses. Shiki's own
- * language table is replaced by shiki-langs.mjs, a curated list, see there.
+ * language table is replaced by shiki-langs.mjs, a curated list, see there, and its MathJax
+ * setup gets MathJax's safe extension from mathjax-safe.mjs.
  *
  * Run with: npm run build:vendor - esbuild is taken from Moodle's own node_modules,
  * the plugin sits inside the tree so nothing else has to be installed for it.
@@ -38,6 +39,14 @@ const curatedLanguages = {
     name: 'curated-languages',
     setup(build) {
         build.onResolve({filter: /^#marp-shiki$/}, () => ({path: path.join(here, 'shiki-langs.mjs')}));
+    },
+};
+
+/** Point marp-core's MathJax setup at ours, which adds the safe extension. */
+const safeMathjax = {
+    name: 'safe-mathjax',
+    setup(build) {
+        build.onResolve({filter: /^#marp-mathjax$/}, () => ({path: path.join(here, 'mathjax-safe.mjs')}));
     },
 };
 
@@ -58,7 +67,7 @@ for (const [name, entry] of Object.entries(bundles)) {
         define: {'process.env.NODE_ENV': '"production"'},
         // Node-only globals the libraries read at load time, see process-shim.mjs.
         inject: [path.join(here, 'process-shim.mjs')],
-        plugins: [curatedLanguages],
+        plugins: [curatedLanguages, safeMathjax],
         outfile: path.join(here, '..', `${name}.js`),
         logLevel: 'info',
     });

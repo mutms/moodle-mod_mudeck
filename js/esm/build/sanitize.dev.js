@@ -10,7 +10,9 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  *  - HTML from Markdown: DOMPurify's HTML profile; raw HTML is off in Marp.
  *  - Inline styles: parsed by the browser's CSS engine, only listed properties with matching values are kept.
  *  - SVG from MathJax and Mermaid: DOMPurify's SVG profile, foreignObject and style elements forbidden.
+ *  - MathJax runs with its safe extension (js/vendor/src/mathjax-safe.mjs), which does not cover \data.
  *  - MathJax's container: a custom element admitted by name with three attributes.
+ *  - Data attributes: only the ones the renderer writes, page scripts act on others.
  *
  * @module     mod_mudeck/sanitize
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -141,7 +143,66 @@ const cleanStyle = /* @__PURE__ */ __name((value) => {
   probe.style.cssText = "";
   return kept.join(";");
 }, "cleanStyle");
+const DATAPREFIXES = /^data-(?:marp-|marpit-|mjx-|mml-|semantic-|latex)/;
+const DATANAMES = [
+  // Marp slide directives.
+  "theme",
+  "size",
+  "paginate",
+  "header",
+  "footer",
+  "class",
+  "color",
+  "transition",
+  "background-color",
+  "background-image",
+  "background-position",
+  "background-repeat",
+  "background-size",
+  "auto-scaling",
+  "downscale-only",
+  // MathJax.
+  "c",
+  "labels",
+  "table",
+  "id-align",
+  "idbox",
+  "variant",
+  // Mermaid.
+  "actor",
+  "actors",
+  "annotation",
+  "arrow-end",
+  "arrow-head",
+  "arrow-start",
+  "cardinality1",
+  "cardinality2",
+  "entity1",
+  "entity2",
+  "from",
+  "from-cardinality",
+  "id",
+  "identifying",
+  "label",
+  "line-style",
+  "marker-at",
+  "position",
+  "self",
+  "shape",
+  "style",
+  "to",
+  "to-cardinality",
+  "type",
+  "value",
+  "xychart-colors"
+].map((name) => `data-${name}`);
 DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+  if (data.attrName.startsWith("data-")) {
+    if (!DATAPREFIXES.test(data.attrName) && !DATANAMES.includes(data.attrName)) {
+      data.keepAttr = false;
+    }
+    return;
+  }
   if (data.attrName !== "style") {
     return;
   }
@@ -174,7 +235,7 @@ DOMPurify.addHook("afterSanitizeAttributes", (node) => {
 });
 function sanitizeHtml(html) {
   return DOMPurify.sanitize(html, {
-    // Marp emits plain sections with data-marpit-* attributes.
+    // Marp emits plain sections with data-marpit-* attributes, the hook keeps only known ones.
     ALLOW_DATA_ATTR: true,
     // HTML from Markdown, SVG from MathJax and Mermaid.
     USE_PROFILES: { html: true, svg: true },

@@ -315,6 +315,22 @@ Feature: Markdown slide deck
     And I should not see "\pi"
 
   @javascript
+  Scenario: Maths cannot add attributes that page scripts or styles act on
+    Given the following "mod_mudeck > parts" exist:
+      | mudeck     | name    | content                                                                                                                                                  |
+      | Conference | Opening | # Kviz\n\n$\\data{modal=alert,modal-content=Pozor}{\\boxed{\\text{Odpoved}}} \\class{fixed-top}{x} \\cssId{page}{y} \\href{javascript:alert(1)}{z}$ |
+    When I am on the "Conference" "mudeck activity" page logged in as "teacher1"
+    And I follow "Start presentation"
+    Then I should see "Kviz"
+    And ".mudeck-slides mjx-container[jax=SVG]" "css_element" should exist
+    And ".mudeck-slides [data-mml-node]" "css_element" should exist
+    And ".mudeck-slides [data-modal]" "css_element" should not exist
+    And ".mudeck-slides [data-modal-content]" "css_element" should not exist
+    And ".mudeck-slides .fixed-top" "css_element" should not exist
+    And ".mudeck-slides #page" "css_element" should not exist
+    And ".mudeck-slides [href^='javascript']" "css_element" should not exist
+
+  @javascript
   Scenario: Diagrams and slide colours come from the Markdown alone
     Given the following "mod_mudeck > parts" exist:
       | mudeck     | name    | content                                                                                                  |
