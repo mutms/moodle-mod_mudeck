@@ -95,6 +95,8 @@ Ein `mermaid`-Block zeichnet Fluss-, Sequenz-, Zustands- und Klassendiagramme, E
 
 Der Vorspann (Front Matter) ganz oben gilt für die gesamte Präsentation; ein Kommentar mit Unterstrich, etwa `_class`, `_backgroundColor` oder `_color`, gilt nur für eine einzelne Folie.
 
+Sprechernotizen werden entfernt, bevor die Folien das Publikum erreichen, doch das Entfernen kann nicht völlig zuverlässig sein - schreiben Sie daher nie etwas Geheimes in einen Kommentar, etwa Antworten auf Fragen. Halten Sie Direktiven und Notizen in getrennten Kommentaren - ein Kommentar, der beides mischt, gilt als Notiz.
+
 Bilder werden über ihren Dateinamen angesprochen und unter Medien hochgeladen. Rohes HTML und `<style>`-Blöcke werden verworfen, eine Folie kann also kein eigenes Markup mitbringen.';
 $string['help_media'] = 'Medien, auf die die Folien über den Dateinamen verweisen. Laden Sie hier eine Datei hoch und verwenden Sie dann ihren Namen im Markdown.
 

@@ -91,6 +91,8 @@ Un blocco `mermaid` disegna diagrammi di flusso, di sequenza, di stato e delle c
 
 Il front matter all\'inizio imposta l\'intera presentazione; un commento con il trattino basso, come `_class`, `_backgroundColor` o `_color`, imposta una sola diapositiva.
 
+Le note del relatore vengono rimosse prima che le diapositive arrivino al pubblico, ma la rimozione non può essere del tutto affidabile, quindi non inserire mai nulla di segreto in un commento, come le risposte alle domande. Tieni direttive e note in commenti separati - un commento che contiene entrambe viene trattato come una nota.
+
 Le immagini sono indicate con il nome del file e vengono caricate in Media. L\'HTML grezzo e i blocchi `<style>` vengono scartati, quindi una diapositiva non può contenere markup proprio.';
 $string['help_media'] = 'I file multimediali a cui le diapositive fanno riferimento con il nome del file. Caricare un file qui, quindi utilizzarne il nome nel Markdown.
 

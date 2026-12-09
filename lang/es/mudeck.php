@@ -95,6 +95,8 @@ Un bloque `mermaid` dibuja diagramas de flujo, de secuencia, de estados y de cla
 
 El front matter, al principio del todo, configura toda la presentación; un comentario con guion bajo, como `_class`, `_backgroundColor` o `_color`, configura una sola diapositiva.
 
+Las notas del orador se eliminan antes de que las diapositivas lleguen al público, pero la eliminación no puede ser totalmente fiable, así que nunca ponga nada secreto en un comentario, como las respuestas a preguntas. Mantenga las directivas y las notas en comentarios separados: un comentario que mezcla ambas cosas se trata como una nota.
+
 Las imágenes se indican por su nombre de archivo y se suben en Medios. El HTML sin procesar y los bloques `<style>` se descartan, por lo que una diapositiva no puede aportar su propio marcado.';
 $string['help_media'] = 'Medios a los que las diapositivas hacen referencia por nombre de archivo. Suba aquí un archivo y después utilice su nombre en el Markdown.
 

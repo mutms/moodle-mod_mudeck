@@ -95,6 +95,8 @@ Un bloc `mermaid` dessine des organigrammes, des diagrammes de séquence, d’é
 
 L’en-tête (front matter) placé tout en haut s’applique à l’ensemble du diaporama ; un commentaire avec un tiret bas, tel que `_class`, `_backgroundColor` ou `_color`, ne s’applique qu’à une seule diapositive.
 
+Les notes du présentateur sont retirées avant que les diapositives n’atteignent le public, mais ce retrait ne peut pas être totalement fiable : ne mettez donc jamais rien de secret dans un commentaire, comme les réponses à des questions. Placez les directives et les notes dans des commentaires distincts - un commentaire qui mélange les deux est traité comme une note.
+
 Les images sont désignées par leur nom de fichier et déposées sous Médias. Le HTML brut et les blocs `<style>` sont supprimés, une diapositive ne peut donc pas apporter son propre balisage.';
 $string['help_media'] = 'Les médias que les diapositives désignent par leur nom de fichier. Déposez un fichier ici, puis utilisez son nom dans le Markdown.
 

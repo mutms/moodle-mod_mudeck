@@ -91,6 +91,8 @@ A `mermaid` block draws flowcharts, sequence, state and class diagrams, entity r
 
 Front matter at the very top sets the whole deck; a comment with an underscore, such as `_class`, `_backgroundColor` or `_color`, sets one slide only.
 
+Speaker notes are removed before the slides reach the audience, but the removal cannot be fully reliable, so never put anything secret into a comment, such as answers to questions. Keep directives and notes in separate comments - a comment mixing both is treated as a note.
+
 Pictures are referred to by file name and uploaded under Media. Raw HTML and `<style>` blocks are dropped, so a slide cannot bring its own markup.';
 $string['help_media'] = 'Media the slides refer to by file name. Upload a file here, then use its name in the Markdown.
 

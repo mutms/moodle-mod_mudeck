@@ -91,6 +91,8 @@ Blok `mermaid` kreslí vývojové, sekvenční, stavové a třídní diagramy, v
 
 Blok na úplném začátku nastavuje celou prezentaci; komentář s podtržítkem, například `_class`, `_backgroundColor` nebo `_color`, nastavuje jen jeden snímek.
 
+Poznámky přednášejícího se před zobrazením publiku odstraňují, odstranění ale nemůže být zcela spolehlivé, proto do komentářů nikdy nepište nic tajného, například odpovědi na otázky. Direktivy a poznámky pište do samostatných komentářů - komentář, který obsahuje obojí, se považuje za poznámku.
+
 Obrázky se uvádějí jménem souboru a nahrávají se pod Média. Přímé HTML a bloky `<style>` se zahazují, snímek si tedy nemůže přinést vlastní kód.';
 $string['help_media'] = 'Média, na která se snímky odkazují jménem souboru. Nahrajte soubor sem a v Markdownu použijte jeho jméno.
 

@@ -95,6 +95,8 @@ Um bloco `mermaid` desenha fluxogramas, diagramas de sequência, de estados e de
 
 O front matter, mesmo no início, configura toda a apresentação; um comentário com um carácter de sublinhado, como `_class`, `_backgroundColor` ou `_color`, configura apenas um diapositivo.
 
+As notas do orador são removidas antes de os diapositivos chegarem ao público, mas a remoção não pode ser totalmente fiável, por isso nunca coloque nada secreto num comentário, como as respostas a perguntas. Mantenha as diretivas e as notas em comentários separados - um comentário que mistura ambas é tratado como uma nota.
+
 As imagens são referidas pelo nome do ficheiro e carregadas em Multimédia. O HTML em bruto e os blocos `<style>` são descartados, pelo que um diapositivo não pode trazer a sua própria marcação.';
 $string['help_media'] = 'Ficheiros multimédia que os diapositivos referem pelo nome do ficheiro. Carregue aqui um ficheiro e utilize depois o seu nome no Markdown.
 

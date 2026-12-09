@@ -51,12 +51,42 @@ final class notes_test extends \advanced_testcase {
         $this->assertStringContainsString('paginate: true', $result);
     }
 
-    public function test_strip_keeps_a_comment_that_mixes_directive_and_prose(): void {
-        // A comment holding a directive is configuration, it stays as it is.
-        $markdown = "<!--\n_class: lead\nsay hello first\n-->\n";
+    public function test_strip_removes_a_comment_that_mixes_directive_and_prose(): void {
+        // Marp cannot parse it as directives either, it shows the whole comment as a note.
+        $markdown = "<!--\n_class: lead\nsay hello first\n-->\n# A\n";
         $result = notes::strip($markdown);
 
-        $this->assertStringContainsString('_class: lead', $result);
+        $this->assertStringNotContainsString('say hello first', $result);
+        $this->assertStringContainsString('# A', $result);
+    }
+
+    public function test_strip_removes_notes_that_look_like_directives(): void {
+        $markdown = "# A\n<!-- Answer: 42 -->\n<!--\nTip: ask first\nQ: why?\n-->\n";
+        $result = notes::strip($markdown);
+
+        $this->assertStringNotContainsString('42', $result);
+        $this->assertStringNotContainsString('ask first', $result);
+        $this->assertStringNotContainsString('why?', $result);
+        $this->assertSame("# A\n\n\n", $result);
+    }
+
+    public function test_strip_removes_unknown_keys_next_to_directives(): void {
+        $markdown = "# A\n<!--\npaginate: true\nsecret: 42\n-->\n";
+        $result = notes::strip($markdown);
+
+        $this->assertStringNotContainsString('secret', $result);
+    }
+
+    public function test_strip_removes_an_unclosed_comment(): void {
+        $markdown = "# A\n\nBody\n<!--\nnote never closed\n\n# B\n";
+        $result = notes::strip($markdown);
+
+        $this->assertSame("# A\n\nBody\n", $result);
+    }
+
+    public function test_strip_keeps_multiline_directive_comments(): void {
+        $markdown = "<!--\n_class: lead\n\n_backgroundColor: #fff\n-->\n# A\n";
+        $this->assertSame($markdown, notes::strip($markdown));
     }
 
     public function test_strip_handles_several_notes(): void {
@@ -78,5 +108,6 @@ final class notes_test extends \advanced_testcase {
         $this->assertTrue(notes::exist("# A\n<!-- a note -->\n"));
         $this->assertFalse(notes::exist("# A\n<!-- paginate: true -->\n"));
         $this->assertFalse(notes::exist("# A\n"));
+        $this->assertTrue(notes::exist("# A\n<!-- _class: lead\nhello -->\n"));
     }
 }

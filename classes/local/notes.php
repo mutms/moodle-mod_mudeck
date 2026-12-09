@@ -35,22 +35,51 @@ namespace mod_mudeck\local;
  * has to be removed on the server for anybody who may not see it.
  */
 final class notes {
-    /** Matches an HTML comment - how Marp carries both directives and notes. */
-    private const COMMENT = '/<!--([\s\S]*?)-->/';
+    /**
+     * Matches an HTML comment - how Marp carries both directives and notes.
+     *
+     * A comment that is never closed runs to the end of the Markdown, as it does in Marp.
+     */
+    private const COMMENT = '/<!--([\s\S]*?)(?:-->|\z)/';
 
     /** Matches a directive line, optionally in its spot form. */
-    private const DIRECTIVE = '/^\s*_?[A-Za-z][\w-]*\s*:/m';
+    private const DIRECTIVE = '/^\s*_?([A-Za-z][\w-]*)\s*:/';
+
+    /**
+     * Directives a comment may hold and still be kept, same as ALLOWEDDIRECTIVES in js/esm/src/sanitize.ts.
+     *
+     * The client drops any other directive anyway, so there is no point in keeping it.
+     */
+    private const ALLOWEDDIRECTIVES = [
+        'theme',
+        'paginate',
+        'header',
+        'footer',
+        'class',
+        'backgroundColor',
+        'backgroundImage',
+        'backgroundPosition',
+        'backgroundRepeat',
+        'backgroundSize',
+        'color',
+        'transition',
+        'marp',
+    ];
 
     /**
      * Remove presenter notes, keeping directive comments untouched.
+     *
+     * Only a comment where every line is an allowed directive is kept, anything else
+     * goes - Marp shows a comment that mixes directives with prose as a note too.
+     *
+     * This does not parse Markdown, so a comment shown inside a code sample is removed as well.
      *
      * @param string $markdown raw Marp Markdown
      * @return string Markdown without the notes
      */
     public static function strip(string $markdown): string {
         return (string)preg_replace_callback(self::COMMENT, function (array $matches): string {
-            // A comment holding any directive is configuration, not a note.
-            if (preg_match(self::DIRECTIVE, $matches[1])) {
+            if (self::is_directive_comment($matches[1])) {
                 return $matches[0];
             }
             return '';
@@ -65,5 +94,28 @@ final class notes {
      */
     public static function exist(string $markdown): bool {
         return self::strip($markdown) !== $markdown;
+    }
+
+    /**
+     * Is the comment made of allowed directives only?
+     *
+     * @param string $body the inside of a comment
+     * @return bool
+     */
+    private static function is_directive_comment(string $body): bool {
+        $found = false;
+        foreach (preg_split('/\R/', $body) as $line) {
+            if (trim($line) === '') {
+                continue;
+            }
+            if (!preg_match(self::DIRECTIVE, $line, $matches)) {
+                return false;
+            }
+            if (!in_array($matches[1], self::ALLOWEDDIRECTIVES, true)) {
+                return false;
+            }
+            $found = true;
+        }
+        return $found;
     }
 }
