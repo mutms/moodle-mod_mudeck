@@ -121,6 +121,17 @@ $string['import_submit'] = 'Importar diapositivos';
 $string['loading'] = 'A carregar a apresentação…';
 $string['media_intro'] = 'Carregue as imagens e outros ficheiros utilizados pelos diapositivos. Refira-os no Markdown pelo nome do ficheiro, exatamente como aparecem listados aqui - o separador Ajuda mostra como.';
 $string['modulename'] = 'Apresentação de diapositivos em Markdown';
+$string['modulename_help'] = '#### Principais funcionalidades
+* Diapositivos escritos como texto simples em Markdown, sem carregar ficheiros nem software especial
+* Temas, imagens, fórmulas matemáticas, código colorido e diagramas
+* Notas do orador visíveis apenas para quem apresenta
+* Apresentação em ecrã inteiro, vista geral dos diapositivos e impressão em PDF
+* Um telemóvel ou tablet pode acompanhar a apresentação em curso num computador
+
+#### Formas de utilização
+* Diapositivos das aulas dentro da disciplina
+* Apresentações curtas para revisão e resumos
+* Diapositivos escritos pelos alunos';
 $string['modulename_link'] = 'mod/mudeck/view';
 $string['modulenameplural'] = 'Apresentações de diapositivos em Markdown';
 $string['mudeck:addinstance'] = 'Adicionar uma nova apresentação';

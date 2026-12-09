@@ -117,6 +117,17 @@ $string['import_submit'] = 'Import slides';
 $string['loading'] = 'Loading the presentation…';
 $string['media_intro'] = 'Upload the pictures and other files the slides use. Refer to them in the Markdown by file name, exactly as they are listed here - the Help tab shows how.';
 $string['modulename'] = 'Markdown slide deck';
+$string['modulename_help'] = '#### Key features
+* Slides written as plain text in Markdown, no uploads or special software needed
+* Themes, pictures, maths formulas, coloured code and diagrams
+* Speaker notes shown only to the presenter
+* Full screen presentation, slide overview and printing to PDF
+* A phone or tablet can follow the presentation running on a computer
+
+#### Ways to use it
+* Lecture slides kept inside the course
+* Short presentations for revision and summaries
+* Slides written by students';
 $string['modulename_link'] = 'mod/mudeck/view';
 $string['modulenameplural'] = 'Markdown slide decks';
 $string['mudeck:addinstance'] = 'Add a new presentation';

@@ -121,6 +121,17 @@ $string['import_submit'] = 'Folien importieren';
 $string['loading'] = 'Präsentation wird geladen…';
 $string['media_intro'] = 'Laden Sie die Bilder und anderen Dateien hoch, die die Folien verwenden. Verweisen Sie im Markdown über den Dateinamen darauf, genau wie er hier aufgeführt ist - der Tab Hilfe zeigt, wie.';
 $string['modulename'] = 'Markdown-Foliensatz';
+$string['modulename_help'] = '#### Hauptfunktionen
+* Folien als einfacher Text in Markdown, ohne Hochladen oder spezielle Software
+* Designs, Bilder, mathematische Formeln, farbiger Code und Diagramme
+* Sprechernotizen, die nur Vortragende sehen
+* Präsentation im Vollbild, Folienübersicht und Druck als PDF
+* Ein Smartphone oder Tablet kann der Präsentation auf einem Computer folgen
+
+#### Einsatzmöglichkeiten
+* Vorlesungsfolien direkt im Kurs
+* Kurze Präsentationen zur Wiederholung und Zusammenfassung
+* Folien, die Teilnehmende selbst schreiben';
 $string['modulename_link'] = 'mod/mudeck/view';
 $string['modulenameplural'] = 'Markdown-Foliensätze';
 $string['mudeck:addinstance'] = 'Neue Präsentation hinzufügen';

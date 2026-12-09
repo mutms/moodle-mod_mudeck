@@ -117,6 +117,17 @@ $string['import_submit'] = 'Importovat snímky';
 $string['loading'] = 'Načítá se prezentace…';
 $string['media_intro'] = 'Nahrajte obrázky a další soubory, které snímky používají. V Markdownu se na ně odkazujte jménem souboru přesně tak, jak jsou uvedené tady - jak na to, ukazuje karta Nápověda.';
 $string['modulename'] = 'Prezentace v Markdownu';
+$string['modulename_help'] = '#### Hlavní funkce
+* Snímky psané jako prostý text v Markdownu, bez nahrávání souborů a speciálního softwaru
+* Motivy, obrázky, matematické vzorce, barevný kód a diagramy
+* Poznámky řečníka viditelné jen pro prezentujícího
+* Prezentace na celou obrazovku, přehled snímků a tisk do PDF
+* Telefon nebo tablet může sledovat prezentaci spuštěnou na počítači
+
+#### Možnosti využití
+* Snímky k přednáškám přímo v kurzu
+* Krátké prezentace k opakování a shrnutí
+* Snímky vytvořené studenty';
 $string['modulename_link'] = 'mod/mudeck/view';
 $string['modulenameplural'] = 'Prezentace v Markdownu';
 $string['mudeck:addinstance'] = 'Přidat novou prezentaci';

@@ -121,6 +121,17 @@ $string['import_submit'] = 'Importer les diapositives';
 $string['loading'] = 'Chargement de la présentation…';
 $string['media_intro'] = 'Déposez les images et les autres fichiers utilisés par les diapositives. Désignez-les dans le Markdown par leur nom de fichier, exactement tel qu’il figure ici - l’onglet Aide montre comment faire.';
 $string['modulename'] = 'Diaporama Markdown';
+$string['modulename_help'] = '#### Fonctionnalités principales
+* Diapositives écrites en texte brut avec Markdown, sans téléversement ni logiciel particulier
+* Thèmes, images, formules mathématiques, code coloré et diagrammes
+* Notes de l’orateur visibles uniquement par la personne qui présente
+* Présentation en plein écran, vue d’ensemble des diapositives et impression en PDF
+* Un téléphone ou une tablette peut suivre la présentation lancée sur un ordinateur
+
+#### Utilisations possibles
+* Diapositives de cours intégrées au cours
+* Courtes présentations de révision et de synthèse
+* Diapositives rédigées par les étudiants';
 $string['modulename_link'] = 'mod/mudeck/view';
 $string['modulenameplural'] = 'Diaporamas Markdown';
 $string['mudeck:addinstance'] = 'Ajouter une présentation';
