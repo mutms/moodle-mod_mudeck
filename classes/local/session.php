@@ -209,8 +209,9 @@ final class session {
             'id' => $session->id,
             'partid' => $partid,
             'slide' => $slide,
-            'slidetitle' => $slidetitle,
-            'parthash' => $parthash,
+            // Cut to the column sizes, a long heading must not break the update.
+            'slidetitle' => $slidetitle === null ? null : \core_text::substr($slidetitle, 0, 255),
+            'parthash' => $parthash === null ? null : substr($parthash, 0, 40),
             'timelastseen' => time(),
         ]);
     }

@@ -85,6 +85,30 @@ final class session_test extends route_testcase {
         $this->assertSame(sha1('# Hello'), $session->parthash);
     }
 
+    public function test_a_long_slide_title_is_cut_to_fit(): void {
+        global $DB;
+
+        $this->setUser($this->teacher);
+        $this->add_class_routes_to_route_loader(session_route::class);
+
+        $response = $this->process_api_request(
+            'PATCH',
+            "/webui/session/{$this->sessionid}",
+            headers: ['HTTP_ACCEPT' => 'application/json', 'X-Moodle-Sesskey' => sesskey()],
+            body: Utils::streamFor(json_encode([
+                'partid' => 12,
+                'parthash' => str_repeat('a', 50),
+                'slide' => 4,
+                'slidetitle' => str_repeat('ž', 300),
+            ])),
+        );
+
+        $this->assertEquals(200, $response->getStatusCode());
+        $session = $DB->get_record('mudeck_session', ['id' => $this->sessionid], '*', MUST_EXIST);
+        $this->assertSame(str_repeat('ž', 255), $session->slidetitle);
+        $this->assertSame(str_repeat('a', 40), $session->parthash);
+    }
+
     public function test_the_other_device_reads_it_back(): void {
         $this->setUser($this->teacher);
         $this->add_class_routes_to_route_loader(session_route::class);
