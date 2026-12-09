@@ -318,7 +318,7 @@ Feature: Markdown slide deck
   Scenario: Maths cannot add attributes that page scripts or styles act on
     Given the following "mod_mudeck > parts" exist:
       | mudeck     | name    | content                                                                                                                                                  |
-      | Conference | Opening | # Kviz\n\n$\\data{modal=alert,modal-content=Pozor}{\\boxed{\\text{Odpoved}}} \\class{fixed-top}{x} \\cssId{page}{y} \\href{javascript:alert(1)}{z}$ |
+      | Conference | Opening | # Kviz\n\n$\\data{modal=alert,modal-content=Pozor}{\\boxed{\\text{Odpoved}}} \\class{fixed-top}{x} \\cssId{page}{y} \\cssId{mjx-page}{v} \\href{javascript:alert(1)}{z} \\href{https://example.org}{w}$ |
     When I am on the "Conference" "mudeck activity" page logged in as "teacher1"
     And I follow "Start presentation"
     Then I should see "Kviz"
@@ -329,6 +329,11 @@ Feature: Markdown slide deck
     And ".mudeck-slides .fixed-top" "css_element" should not exist
     And ".mudeck-slides #page" "css_element" should not exist
     And ".mudeck-slides [href^='javascript']" "css_element" should not exist
+    # Ids could clash with the page, even those the safe extension lets through.
+    And ".mudeck-slides section[id]" "css_element" should not exist
+    And ".mudeck-slides section [id]" "css_element" should not exist
+    # A link in maths is an SVG link, it still opens in a new tab; SVG elements are matched by attributes only.
+    And ".mudeck-slides [href='https://example.org'][target='_blank']" "css_element" should exist
 
   @javascript
   Scenario: Diagrams and slide colours come from the Markdown alone
@@ -341,6 +346,10 @@ Feature: Markdown slide deck
     # The diagram is a drawing with the labels in it.
     And ".mudeck-slides [data-marp-mermaid]" "css_element" should exist
     And I should see "Napad"
+    # Node names are not ids, the arrow markers keep theirs under a prefix unique to the diagram.
+    And ".mudeck-slides [data-marp-mermaid] [id]:not([id^='mudeck-diagram-'])" "css_element" should not exist
+    And ".mudeck-slides [data-marp-mermaid] [id^='mudeck-diagram-']" "css_element" should exist
+    And ".mudeck-slides [data-marp-mermaid] [marker-end^='url(#mudeck-diagram-']" "css_element" should exist
     # The colour directives took, and only as colours: nothing else from that value survived.
     And ".mudeck-slides section[style*='background-color']" "css_element" should exist
     And ".mudeck-slides section[style*='position']" "css_element" should not exist

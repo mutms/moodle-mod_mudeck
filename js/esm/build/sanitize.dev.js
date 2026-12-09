@@ -13,6 +13,8 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  *  - MathJax runs with its safe extension (js/vendor/src/mathjax-safe.mjs), which does not cover \data.
  *  - MathJax's container: a custom element admitted by name with three attributes.
  *  - Data attributes: only the ones the renderer writes, page scripts act on others.
+ *  - Ids: removed, they could clash with the page; diagram markers keep theirs under a unique prefix.
+ *  - Links, also those in maths and diagrams: opened in a new tab without an opener.
  *
  * @module     mod_mudeck/sanitize
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -196,6 +198,47 @@ const DATANAMES = [
   "value",
   "xychart-colors"
 ].map((name) => `data-${name}`);
+const REFERENCEDTAGS = ["marker", "lineargradient", "radialgradient", "pattern", "clippath", "mask", "filter"];
+const REFERENCEATTRS = ["fill", "stroke", "marker-start", "marker-mid", "marker-end", "clip-path", "mask", "filter"];
+const LOCALURL = /^url\(\s*['"]?#([^'")\s]+)['"]?\s*\)$/;
+const diagramprefixes = /* @__PURE__ */ new WeakMap();
+let diagramcount = 0;
+const diagramPrefix = /* @__PURE__ */ __name((node) => {
+  const svg = node.closest("svg[data-marp-mermaid]");
+  if (!svg) {
+    return null;
+  }
+  let prefix = diagramprefixes.get(svg);
+  if (!prefix) {
+    diagramcount++;
+    prefix = `mudeck-diagram-${diagramcount}-`;
+    diagramprefixes.set(svg, prefix);
+  }
+  return prefix;
+}, "diagramPrefix");
+DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+  if (data.attrName === "id") {
+    const prefix = REFERENCEDTAGS.includes(node.tagName.toLowerCase()) ? diagramPrefix(node) : null;
+    if (prefix) {
+      data.attrValue = prefix + data.attrValue;
+    } else {
+      data.keepAttr = false;
+    }
+    return;
+  }
+  if (REFERENCEATTRS.includes(data.attrName)) {
+    const match = data.attrValue.match(LOCALURL);
+    if (!match) {
+      return;
+    }
+    const prefix = diagramPrefix(node);
+    if (prefix) {
+      data.attrValue = `url(#${prefix}${match[1]})`;
+    } else {
+      data.keepAttr = false;
+    }
+  }
+});
 DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
   if (data.attrName.startsWith("data-")) {
     if (!DATAPREFIXES.test(data.attrName) && !DATANAMES.includes(data.attrName)) {
@@ -228,7 +271,7 @@ DOMPurify.addHook("afterSanitizeAttributes", (node) => {
   node.setAttribute("height", (height * factor).toFixed(2));
 });
 DOMPurify.addHook("afterSanitizeAttributes", (node) => {
-  if (node.tagName === "A" && node.hasAttribute("href")) {
+  if (node.tagName.toLowerCase() === "a" && (node.hasAttribute("href") || node.hasAttribute("xlink:href"))) {
     node.setAttribute("target", "_blank");
     node.setAttribute("rel", "noopener noreferrer");
   }

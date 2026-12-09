@@ -26,6 +26,8 @@
  *  - MathJax runs with its safe extension (js/vendor/src/mathjax-safe.mjs), which does not cover \data.
  *  - MathJax's container: a custom element admitted by name with three attributes.
  *  - Data attributes: only the ones the renderer writes, page scripts act on others.
+ *  - Ids: removed, they could clash with the page; diagram markers keep theirs under a unique prefix.
+ *  - Links, also those in maths and diagrams: opened in a new tab without an opener.
  *
  * @module     mod_mudeck/sanitize
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -244,6 +246,68 @@ const DATANAMES = [
     'position', 'self', 'shape', 'style', 'to', 'to-cardinality', 'type', 'value', 'xychart-colors',
 ].map((name) => `data-${name}`);
 
+/** Diagram elements that are referred to through url(#id), so they keep their id. */
+const REFERENCEDTAGS = ['marker', 'lineargradient', 'radialgradient', 'pattern', 'clippath', 'mask', 'filter'];
+
+/** Attributes that may refer to such an element. */
+const REFERENCEATTRS = ['fill', 'stroke', 'marker-start', 'marker-mid', 'marker-end', 'clip-path', 'mask', 'filter'];
+
+/** Matches a reference to an element in the same document. */
+const LOCALURL = /^url\(\s*['"]?#([^'")\s]+)['"]?\s*\)$/;
+
+/** The id prefix of each diagram, unique within the page. */
+const diagramprefixes = new WeakMap<Element, string>();
+let diagramcount = 0;
+
+/**
+ * The id prefix of the diagram a node belongs to.
+ *
+ * @param node an element being sanitised
+ * @return the prefix, or null outside a diagram
+ */
+const diagramPrefix = (node: Element): string | null => {
+    const svg = node.closest('svg[data-marp-mermaid]');
+    if (!svg) {
+        return null;
+    }
+    let prefix = diagramprefixes.get(svg);
+    if (!prefix) {
+        diagramcount++;
+        prefix = `mudeck-diagram-${diagramcount}-`;
+        diagramprefixes.set(svg, prefix);
+    }
+    return prefix;
+};
+
+/*
+ * Ids are removed: an id from \cssId or a diagram node name could clash with Moodle's own page elements.
+ * Only the diagram markers and gradients keep theirs, under a prefix unique to the diagram,
+ * and the references to them are rewritten to match.
+ */
+DOMPurify.addHook('uponSanitizeAttribute', (node: Element, data: {attrName: string; attrValue: string; keepAttr: boolean}) => {
+    if (data.attrName === 'id') {
+        const prefix = REFERENCEDTAGS.includes(node.tagName.toLowerCase()) ? diagramPrefix(node) : null;
+        if (prefix) {
+            data.attrValue = prefix + data.attrValue;
+        } else {
+            data.keepAttr = false;
+        }
+        return;
+    }
+    if (REFERENCEATTRS.includes(data.attrName)) {
+        const match = data.attrValue.match(LOCALURL);
+        if (!match) {
+            return;
+        }
+        const prefix = diagramPrefix(node);
+        if (prefix) {
+            data.attrValue = `url(#${prefix}${match[1]})`;
+        } else {
+            data.keepAttr = false;
+        }
+    }
+});
+
 /* Only known data attributes stay; a style attribute keeps only the listed declarations, or is removed. */
 DOMPurify.addHook('uponSanitizeAttribute', (node: Element, data: {attrName: string; attrValue: string; keepAttr: boolean}) => {
     if (data.attrName.startsWith('data-')) {
@@ -289,9 +353,10 @@ DOMPurify.addHook('afterSanitizeAttributes', (node: Element) => {
 /*
  * Every link opens in a new tab, so a click during a talk never leaves the presentation.
  * The rel stops the new tab reaching back through window.opener.
+ * Links in maths and diagrams are SVG elements, with a lowercase tag name and possibly xlink:href.
  */
 DOMPurify.addHook('afterSanitizeAttributes', (node: Element) => {
-    if (node.tagName === 'A' && node.hasAttribute('href')) {
+    if (node.tagName.toLowerCase() === 'a' && (node.hasAttribute('href') || node.hasAttribute('xlink:href'))) {
         node.setAttribute('target', '_blank');
         node.setAttribute('rel', 'noopener noreferrer');
     }
